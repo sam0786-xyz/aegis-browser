@@ -1,0 +1,361 @@
+diff --git a/components/containers/core/browser/BUILD.gn b/components/containers/core/browser/BUILD.gn
+index 486e3321b..9b18b18f7 100644
+--- a/components/containers/core/browser/BUILD.gn
++++ b/components/containers/core/browser/BUILD.gn
+@@ -4,9 +4,18 @@
+ # You can obtain one at https://mozilla.org/MPL/2.0/.
+ 
+ import("//brave/components/containers/buildflags/buildflags.gni")
++import("//build/rust/rust_static_library.gni")
++import("//testing/test.gni")
+ 
+ assert(enable_containers)
+ 
++rust_static_library("container_names_rs") {
++  crate_root = "name_validator.rs"
++  sources = [ "name_validator.rs" ]
++  cxx_bindings = [ "name_validator.rs" ]
++  allow_unsafe = true  # CXX-generated bindings only.
++}
++
+ static_library("browser") {
+   public = [
+     "command_line_container.h",
+@@ -44,6 +53,7 @@ static_library("browser") {
+   public_deps = [ "//brave/components/containers/core/mojom" ]
+ 
+   deps = [
++    ":container_names_rs",
+     "//base",
+     "//base/version_info",
+     "//brave/components/containers/core/common",
+@@ -106,3 +116,22 @@ source_set("unit_tests") {
+     "//ui/color",
+   ]
+ }
++
++test("aegis_container_tests") {
++  sources = [
++    "aegis_test_environment.cc",
++    "name_comparison.cc",
++  ]
++  deps = [
++    ":browser",
++    ":unit_tests",
++    "//base",
++    "//base/test:run_all_unittests",
++    "//base/test:test_support",
++    "//brave/components/containers/core/common",
++    "//mojo/core/embedder",
++    "//testing/gtest",
++    "//ui/base",
++    "//ui/color:mixers",
++  ]
++}
+diff --git a/components/containers/core/browser/aegis_test_environment.cc b/components/containers/core/browser/aegis_test_environment.cc
+new file mode 100644
+index 000000000..684338d7f
+--- /dev/null
++++ b/components/containers/core/browser/aegis_test_environment.cc
+@@ -0,0 +1,29 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this file,
++// You can obtain one at https://mozilla.org/MPL/2.0/.
++
++#include "base/base_paths.h"
++#include "base/path_service.h"
++#include "mojo/core/embedder/embedder.h"
++#include "testing/gtest/include/gtest/gtest.h"
++#include "ui/base/resource/resource_bundle.h"
++
++namespace {
++
++// The standalone test executable lacks the browser test suite's resource setup.
++class ContainerResources : public testing::Environment {
++ public:
++  void SetUp() override {
++    mojo::core::Init();
++    const auto pack = base::PathService::CheckedGet(base::DIR_EXE)
++                          .AppendASCII("gen/components")
++                          .AppendASCII("brave_components_strings_en-US.pak");
++    ui::ResourceBundle::InitSharedInstanceWithPakPath(pack);
++  }
++  void TearDown() override { ui::ResourceBundle::CleanupSharedInstance(); }
++};
++
++[[maybe_unused]] auto* const kResources =
++    testing::AddGlobalTestEnvironment(new ContainerResources);
++
++}  // namespace
+diff --git a/components/containers/core/browser/containers_settings_handler.cc b/components/containers/core/browser/containers_settings_handler.cc
+index 6e1f6d746..eb1d006c3 100644
+--- a/components/containers/core/browser/containers_settings_handler.cc
++++ b/components/containers/core/browser/containers_settings_handler.cc
+@@ -8,9 +8,14 @@
+ #include <algorithm>
+ #include <utility>
+ 
++#include "base/containers/span.h"
++#include "base/feature_list.h"
++#include "base/strings/string_util.h"
+ #include "base/uuid.h"
++#include "brave/components/containers/core/browser/name_validator.rs.h"
+ #include "brave/components/containers/core/browser/pref_names.h"
+ #include "brave/components/containers/core/browser/prefs.h"
++#include "brave/components/containers/core/common/features.h"
+ #include "components/prefs/pref_service.h"
+ #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+ #include "third_party/re2/src/re2/re2.h"
+@@ -21,7 +26,14 @@ namespace {
+ 
+ // Returns true if the container name is valid.
+ bool IsContainerNameValid(std::string_view name) {
+-  // A string that is not empty and does not contain only whitespace.
++  if (name.size() <= 4096 &&
++      base::FeatureList::IsEnabled(features::kAegisRustContainerNames) &&
++      base::IsStringUTF8AllowingNoncharacters(name)) {
++    const auto bytes = base::as_byte_span(name);
++    return ffi::valid_container_name(
++        rust::Slice<const uint8_t>(bytes.data(), bytes.size()));
++  }
++  // Preserve the upstream behavior for oversized or malformed input.
+   return re2::RE2::FullMatch(name, re2::RE2("^.*\\S.*$"));
+ }
+ 
+diff --git a/components/containers/core/browser/containers_settings_handler_unittest.cc b/components/containers/core/browser/containers_settings_handler_unittest.cc
+index 6a75628f9..8074768bc 100644
+--- a/components/containers/core/browser/containers_settings_handler_unittest.cc
++++ b/components/containers/core/browser/containers_settings_handler_unittest.cc
+@@ -119,6 +119,22 @@ class ContainersSettingsHandlerTest : public testing::Test {
+   std::unique_ptr<ContainersSettingsHandler> handler_;
+ };
+ 
++TEST_F(ContainersSettingsHandlerTest, NameBoundaries) {
++  const std::vector<std::pair<std::string, bool>> cases = {
++      {"\v", true}, {"\t\f \r", false}, {"a\nb", false},
++      {"a\n", false}, {"\xc2\xa0", true}, {"\xff", false},
++      {std::string(1, '\0'), true}, {"\xf0\x9f\x92", false},
++      {std::string(4096, ' '), false}, {std::string(4097, 'x'), true}};
++  for (const auto& [name, valid] : cases) {
++    auto error = ContainersSettingsHandler::ValidateEditableContainerProperties(
++        mojom::Container::New("id", name, mojom::Icon::kPersonal, SK_ColorWHITE));
++    EXPECT_EQ(!error, valid) << testing::PrintToString(name);
++    if (!valid) {
++      EXPECT_EQ(error, mojom::ContainerOperationError::kInvalidName);
++    }
++  }
++}
++
+ TEST_F(ContainersSettingsHandlerTest, ValidateContainerProperties) {
+   // Valid properties
+   EXPECT_EQ(ContainersSettingsHandler::ValidateEditableContainerProperties(
+diff --git a/components/containers/core/browser/name_comparison.cc b/components/containers/core/browser/name_comparison.cc
+new file mode 100644
+index 000000000..fb76d10de
+--- /dev/null
++++ b/components/containers/core/browser/name_comparison.cc
+@@ -0,0 +1,143 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this file,
++// You can obtain one at https://mozilla.org/MPL/2.0/.
++
++#include <cstdio>
++#include <random>
++#include <string>
++#include <vector>
++
++#include "base/allocator/dispatcher/dispatcher.h"
++#include "base/allocator/dispatcher/notification_data.h"
++#include "base/allocator/dispatcher/reentry_guard.h"
++#include "base/test/scoped_feature_list.h"
++#include "base/time/time.h"
++#include "brave/components/containers/core/browser/containers_settings_handler.h"
++#include "brave/components/containers/core/common/features.h"
++#include "build/build_config.h"
++#include "partition_alloc/shim/allocator_shim.h"
++#include "testing/gtest/include/gtest/gtest.h"
++
++namespace containers {
++namespace {
++namespace dispatch = base::allocator::dispatcher;
++using Names = std::vector<mojom::ContainerPtr>;
++
++bool Valid(const mojom::ContainerPtr& item) {
++  return !ContainersSettingsHandler::ValidateEditableContainerProperties(item);
++}
++
++void Add(Names& names, const std::string& text) {
++  names.push_back(mojom::Container::New("id", text, mojom::Icon::kPersonal,
++                                       SK_ColorWHITE));
++}
++
++Names Examples() {
++  Names names;
++  for (const auto* text : {"", " ", "Personal", "  Work ", "\n", "a\nb",
++                           "\t\f\r", "\v", "日本語", "🚲", "\xc0\xaf"}) {
++    Add(names, text);
++  }
++  Add(names, std::string("a\0b", 3));
++  Add(names, std::string(4096, ' '));
++  Add(names, std::string(4096, 'a'));
++  return names;
++}
++
++TEST(AegisContainerNames, CompareAndRestore) {
++  auto names = Examples();
++  for (int byte = 0; byte <= 255; ++byte) {
++    Add(names, std::string(1, static_cast<char>(byte)));
++  }
++  std::mt19937 random(107);
++  for (int i = 0; i < 10000; ++i) {
++    std::string text(random() % 128, ' ');
++    for (char& ch : text) {
++      ch = static_cast<char>(random() % ((i % 2) ? 128 : 256));
++    }
++    Add(names, text);
++  }
++  Add(names, "U\xe0\x9d\x81");  // Overlong sequence accepted by RE2 here.
++  Add(names, std::string(4097, 'x'));
++  Add(names, std::string(65536, ' '));
++  std::vector<bool> results;
++  for (bool enabled : {false, true, false}) {
++    base::test::ScopedFeatureList toggle;
++    toggle.InitWithFeatureState(features::kAegisRustContainerNames, enabled);
++    ASSERT_EQ(base::FeatureList::IsEnabled(features::kAegisRustContainerNames),
++              enabled);
++    if (results.empty()) {
++      for (const auto& name : names) {
++        results.push_back(Valid(name));
++      }
++    } else {
++      for (size_t i = 0; i < names.size(); ++i) {
++        ASSERT_EQ(Valid(names[i]), results[i]) << "Corpus item " << i;
++      }
++    }
++  }
++  printf("Matched %zu cases including rollback\n", names.size());
++}
++
++struct Counter {
++  static inline thread_local bool active = false;
++  static inline thread_local size_t calls = 0;
++  static inline thread_local size_t bytes = 0;
++  void OnAllocation(const dispatch::AllocationNotificationData& event) {
++    if (active) {
++      ++calls;
++      bytes += event.size();
++    }
++  }
++  void OnFree(const dispatch::FreeNotificationData&) {}
++};
++
++void Measure(bool enabled) {
++  base::test::ScopedFeatureList toggle;
++  toggle.InitWithFeatureState(features::kAegisRustContainerNames, enabled);
++  const auto names = Examples();
++  auto run = [&] {
++    int accepted = 0;
++    for (const auto& name : names) {
++      accepted += Valid(name);
++    }
++    return accepted;
++  };
++  const int expected = run();
++  constexpr int kRounds = 500;
++  int sum = 0;
++  const auto start = base::TimeTicks::Now();
++  for (int i = 0; i < kRounds; ++i) {
++    sum += run();
++  }
++  const auto elapsed = base::TimeTicks::Now() - start;
++  EXPECT_EQ(expected * kRounds, sum);
++
++#if BUILDFLAG(IS_APPLE)
++  allocator_shim::InitializeAllocatorShim();
++#endif
++  dispatch::ReentryGuard::InitTLSSlot();
++  static Counter observer;
++  auto& dispatcher = dispatch::Dispatcher::GetInstance();
++  dispatcher.InitializeForTesting(&observer);
++  Counter::calls = Counter::bytes = 0;
++  Counter::active = true;
++  const int observed = run();
++  Counter::active = false;
++  dispatcher.ResetForTesting();
++  EXPECT_EQ(observed, expected);
++  printf("path=%s ns_per_call=%.1f allocations=%zu requested_bytes=%zu inputs=%zu\n",
++         enabled ? "rust" : "re2",
++         static_cast<double>(elapsed.InNanoseconds()) /
++             (kRounds * names.size()),
++         Counter::calls, Counter::bytes, names.size());
++}
++
++TEST(AegisNameBenchmark, Original) {
++  Measure(false);
++}
++TEST(AegisNameBenchmark, Candidate) {
++  Measure(true);
++}
++}  // namespace
++}  // namespace containers
+diff --git a/components/containers/core/browser/name_validator.rs b/components/containers/core/browser/name_validator.rs
+new file mode 100644
+index 000000000..10bb1d506
+--- /dev/null
++++ b/components/containers/core/browser/name_validator.rs
+@@ -0,0 +1,30 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this file,
++// You can obtain one at https://mozilla.org/MPL/2.0/.
++
++#[allow(unsafe_op_in_unsafe_fn)]
++#[cxx::bridge(namespace = "containers::ffi")]
++mod ffi {
++    extern "Rust" {
++        fn valid_container_name(name: &[u8]) -> bool;
++    }
++}
++
++#[forbid(unsafe_code)]
++fn valid_container_name(name: &[u8]) -> bool {
++    if name.len() > 4096 || std::str::from_utf8(name).is_err() {
++        return false;
++    }
++
++    // Match RE2's default dot and ASCII \S, including its vertical-tab
++    // behavior.
++    let mut has_content = false;
++    for &byte in name {
++        match byte {
++            b'\n' => return false,
++            b' ' | b'\t' | b'\r' | 0x0c => {}
++            _ => has_content = true,
++        }
++    }
++    has_content
++}
+diff --git a/components/containers/core/common/features.cc b/components/containers/core/common/features.cc
+index 6afc0359e..dc083f378 100644
+--- a/components/containers/core/common/features.cc
++++ b/components/containers/core/common/features.cc
+@@ -11,4 +11,6 @@ namespace containers::features {
+ // keeping different identities separate within the same browser profile.
+ BASE_FEATURE(kContainers, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
++BASE_FEATURE(kAegisRustContainerNames, base::FEATURE_DISABLED_BY_DEFAULT);
++
+ }  // namespace containers::features
+diff --git a/components/containers/core/common/features.h b/components/containers/core/common/features.h
+index f44ed8259..633c139e2 100644
+--- a/components/containers/core/common/features.h
++++ b/components/containers/core/common/features.h
+@@ -13,6 +13,9 @@ namespace containers::features {
+ 
+ COMPONENT_EXPORT(CONTAINERS_FEATURES) BASE_DECLARE_FEATURE(kContainers);
+ 
++COMPONENT_EXPORT(CONTAINERS_FEATURES)
++BASE_DECLARE_FEATURE(kAegisRustContainerNames);
++
+ }  // namespace containers::features
+ 
+ #endif  // BRAVE_COMPONENTS_CONTAINERS_CORE_COMMON_FEATURES_H_

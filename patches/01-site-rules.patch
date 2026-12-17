@@ -1,0 +1,371 @@
+diff --git a/components/aegis_site_rules/BUILD.gn b/components/aegis_site_rules/BUILD.gn
+new file mode 100644
+index 000000000..b755eb0b5
+--- /dev/null
++++ b/components/aegis_site_rules/BUILD.gn
+@@ -0,0 +1,37 @@
++import("//build/rust/rust_static_library.gni")
++import("//testing/test.gni")
++
++rust_static_library("aegis_rules_rs") {
++  crate_root = "bridge.rs"
++  sources = [
++    "bridge.rs",
++    "policy/host.rs",
++    "policy/lib.rs",
++    "policy/rules.rs",
++  ]
++  cxx_bindings = [ "bridge.rs" ]
++
++  # CXX generates FFI glue. The policy module forbids unsafe code.
++  allow_unsafe = true
++}
++
++source_set("aegis_site_rules") {
++  sources = [
++    "site_rules.cc",
++    "site_rules.h",
++  ]
++  deps = [
++    ":aegis_rules_rs",
++    "//base",
++    "//url",
++  ]
++}
++
++test("aegis_site_rules_tests") {
++  sources = [ "site_rules_unittest.cc" ]
++  deps = [
++    ":aegis_site_rules",
++    "//testing/gtest",
++    "//testing/gtest:gtest_main",
++  ]
++}
+diff --git a/components/aegis_site_rules/bridge.rs b/components/aegis_site_rules/bridge.rs
+new file mode 100644
+index 000000000..dbeff0e45
+--- /dev/null
++++ b/components/aegis_site_rules/bridge.rs
+@@ -0,0 +1,27 @@
++#[path = "policy/lib.rs"]
++mod policy;
++
++#[allow(unsafe_op_in_unsafe_fn)]
++#[cxx::bridge(namespace = "aegis::ffi")]
++mod ffi {
++    extern "Rust" {
++        fn check_host(bytes: &[u8]) -> u8;
++    }
++}
++
++// Wire codes are private to the adapter. No input is retained across calls.
++fn check_host(bytes: &[u8]) -> u8 {
++    if bytes.len() > 254 {
++        return 0;
++    }
++    let Ok(host) = std::str::from_utf8(bytes) else {
++        return 0;
++    };
++    match policy::check(host) {
++        Err(_) => 0,
++        Ok(policy::Verdict::NoMatch) => 1,
++        Ok(policy::Verdict::Review("R1")) => 2,
++        Ok(policy::Verdict::Exception("E1")) => 3,
++        Ok(_) => 255,
++    }
++}
+diff --git a/components/aegis_site_rules/policy/host.rs b/components/aegis_site_rules/policy/host.rs
+new file mode 100644
+index 000000000..a1e02accc
+--- /dev/null
++++ b/components/aegis_site_rules/policy/host.rs
+@@ -0,0 +1,54 @@
++use std::fmt;
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum InvalidInput {
++    HostLength,
++    LabelLength,
++    InvalidCharacter,
++    EdgeHyphen,
++    SingleLabel,
++    NumericSuffix,
++}
++
++impl fmt::Display for InvalidInput {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        f.write_str(match self {
++            Self::HostLength => "expected 1–253 bytes excluding one optional final dot",
++            Self::LabelLength => "each label must contain 1–63 bytes",
++            Self::InvalidCharacter => "use only ASCII letters, digits, dots and hyphens",
++            Self::EdgeHyphen => "labels cannot start or end with a hyphen",
++            Self::SingleLabel => "expected at least two labels",
++            Self::NumericSuffix => "the final label cannot be all digits",
++        })
++    }
++}
++
++impl std::error::Error for InvalidInput {}
++
++pub(super) fn normalize(input: &str) -> Result<String, InvalidInput> {
++    const MAX_HOST: usize = 253;
++    if input.len() > MAX_HOST + 1 {
++        return Err(InvalidInput::HostLength);
++    }
++    let host = input.strip_suffix('.').unwrap_or(input);
++    if !(1..=MAX_HOST).contains(&host.len()) {
++        return Err(InvalidInput::HostLength);
++    }
++
++    for label in host.split('.') {
++        if !(1..=63).contains(&label.len()) {
++            return Err(InvalidInput::LabelLength);
++        }
++        if !label.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
++            return Err(InvalidInput::InvalidCharacter);
++        }
++        if label.starts_with('-') || label.ends_with('-') {
++            return Err(InvalidInput::EdgeHyphen);
++        }
++    }
++    let (_, suffix) = host.rsplit_once('.').ok_or(InvalidInput::SingleLabel)?;
++    if suffix.bytes().all(|b| b.is_ascii_digit()) {
++        return Err(InvalidInput::NumericSuffix);
++    }
++    Ok(host.to_ascii_lowercase())
++}
+diff --git a/components/aegis_site_rules/policy/lib.rs b/components/aegis_site_rules/policy/lib.rs
+new file mode 100644
+index 000000000..ec1db8562
+--- /dev/null
++++ b/components/aegis_site_rules/policy/lib.rs
+@@ -0,0 +1,20 @@
++//! Offline demo rules for ASCII DNS hostnames. A match is not a safety verdict.
++#![forbid(unsafe_code)]
++
++mod host;
++mod rules;
++
++pub use host::InvalidInput;
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum Verdict {
++    NoMatch,
++    Review(&'static str),
++    Exception(&'static str),
++}
++
++/// Evaluate one hostname. Callers must handle URL parsing separately.
++pub fn check(hostname: &str) -> Result<Verdict, InvalidInput> {
++    let host = host::normalize(hostname)?;
++    Ok(rules::evaluate(&host))
++}
+diff --git a/components/aegis_site_rules/policy/rules.rs b/components/aegis_site_rules/policy/rules.rs
+new file mode 100644
+index 000000000..38280f7ee
+--- /dev/null
++++ b/components/aegis_site_rules/policy/rules.rs
+@@ -0,0 +1,15 @@
++use super::Verdict;
++
++const EXCEPTION: &str = "docs.tracker.example.test";
++const REVIEW: &str = "tracker.example.test";
++
++pub(super) fn evaluate(host: &str) -> Verdict {
++    if host == EXCEPTION {
++        return Verdict::Exception("E1");
++    }
++
++    match host.strip_suffix(REVIEW) {
++        Some(prefix) if prefix.is_empty() || prefix.ends_with('.') => Verdict::Review("R1"),
++        _ => Verdict::NoMatch,
++    }
++}
+diff --git a/components/aegis_site_rules/site_rules.cc b/components/aegis_site_rules/site_rules.cc
+new file mode 100644
+index 000000000..aa336f4cd
+--- /dev/null
++++ b/components/aegis_site_rules/site_rules.cc
+@@ -0,0 +1,64 @@
++#include "brave/components/aegis_site_rules/site_rules.h"
++
++#include "base/containers/span.h"
++#include "base/strings/string_util.h"
++#include "brave/components/aegis_site_rules/bridge.rs.h"
++#include "url/gurl.h"
++#include "url/third_party/mozilla/url_parse.h"
++
++namespace aegis {
++Verdict DecodeVerdict(uint8_t code) {
++  switch (code) {
++    case 0:
++      return Verdict::kInvalid;
++    case 1:
++      return Verdict::kNoMatch;
++    case 2:
++      return Verdict::kReviewR1;
++    case 3:
++      return Verdict::kExceptionE1;
++    default:
++      return Verdict::kUnavailable;
++  }
++}
++
++Verdict CheckHost(std::string_view host) {
++  if (host.empty() || host.size() > 254) {
++    return Verdict::kInvalid;
++  }
++  const auto bytes = base::as_byte_span(host);
++  return DecodeVerdict(
++      ffi::check_host(rust::Slice<const uint8_t>(bytes.data(), bytes.size())));
++}
++
++Result CheckUrl(std::string_view input) {
++  constexpr size_t kMaxBytes = 4096;
++  const Result invalid{Verdict::kInvalid, {}};
++  if (input.size() > kMaxBytes ||
++      !(base::StartsWith(input, "https://",
++                         base::CompareCase::INSENSITIVE_ASCII) ||
++        base::StartsWith(input, "http://",
++                         base::CompareCase::INSENSITIVE_ASCII)) ||
++      input.find_first_of("\\\r\n\t ") != std::string_view::npos ||
++      input.find('\0') != std::string_view::npos) {
++    return invalid;
++  }
++  // Check even empty credentials and extra slashes before canonicalization.
++  const auto parsed = url::ParseStandardUrl(input);
++  if (!parsed.host.is_nonempty() || parsed.username.is_valid() ||
++      parsed.password.is_valid() ||
++      parsed.host.begin != parsed.scheme.end() + 3) {
++    return invalid;
++  }
++  const GURL url(input);
++  if (!url.is_valid() || !url.SchemeIsHTTPOrHTTPS() || !url.has_host() ||
++      url.has_username() || url.has_password() || url.HostIsIPAddress()) {
++    return invalid;
++  }
++  auto verdict = CheckHost(url.host());
++  if (verdict == Verdict::kInvalid) {
++    return invalid;
++  }
++  return {verdict, std::string(url.host())};
++}
++}  // namespace aegis
+diff --git a/components/aegis_site_rules/site_rules.h b/components/aegis_site_rules/site_rules.h
+new file mode 100644
+index 000000000..07052fbc8
+--- /dev/null
++++ b/components/aegis_site_rules/site_rules.h
+@@ -0,0 +1,25 @@
++#ifndef BRAVE_COMPONENTS_AEGIS_SITE_RULES_SITE_RULES_H_
++#define BRAVE_COMPONENTS_AEGIS_SITE_RULES_SITE_RULES_H_
++
++#include <cstdint>
++#include <string>
++#include <string_view>
++
++namespace aegis {
++enum class Verdict {
++  kInvalid,
++  kNoMatch,
++  kReviewR1,
++  kExceptionE1,
++  kUnavailable
++};
++struct Result {
++  Verdict verdict;
++  std::string host;
++};
++Verdict DecodeVerdict(uint8_t code);
++Verdict CheckHost(std::string_view host);
++Result CheckUrl(std::string_view input);
++}  // namespace aegis
++
++#endif  // BRAVE_COMPONENTS_AEGIS_SITE_RULES_SITE_RULES_H_
+diff --git a/components/aegis_site_rules/site_rules_unittest.cc b/components/aegis_site_rules/site_rules_unittest.cc
+new file mode 100644
+index 000000000..88e2f0a1b
+--- /dev/null
++++ b/components/aegis_site_rules/site_rules_unittest.cc
+@@ -0,0 +1,81 @@
++#include "brave/components/aegis_site_rules/site_rules.h"
++
++#include <string>
++
++#include "testing/gtest/include/gtest/gtest.h"
++
++namespace aegis {
++namespace {
++
++TEST(AegisSiteRules, ReviewR1) {
++  for (auto* host : {"tracker.example.test", "CDN.Tracker.Example.Test.",
++                     "a.docs.tracker.example.test"}) {
++    EXPECT_EQ(CheckHost(host), Verdict::kReviewR1);
++  }
++}
++
++TEST(AegisSiteRules, ExceptionE1) {
++  for (int i = 0; i < 100; ++i) {
++    EXPECT_EQ(CheckHost("DOCS.tracker.example.test."), Verdict::kExceptionE1);
++    EXPECT_EQ(CheckHost("tracker.example.test"), Verdict::kReviewR1);
++  }
++}
++
++TEST(AegisSiteRules, LabelBoundaries) {
++  for (auto* host :
++       {"nottracker.example.test", "tracker.example.test.other.test",
++        "example.test", "xn--bcher-kva.example.test"}) {
++    EXPECT_EQ(CheckHost(host), Verdict::kNoMatch);
++  }
++  for (int i = 1; i <= 63; ++i) {
++    EXPECT_EQ(CheckHost("tracker.example.test." + std::string(i, 'z')),
++              Verdict::kNoMatch);
++  }
++}
++
++TEST(AegisSiteRules, InvalidBytesAndHosts) {
++  for (auto* host :
++       {"", "bad..example.test", "https://tracker.example.test/", "127.0.0.1",
++        "[::1]", "user@tracker.example.test", "tracker.example.test..",
++        "a.test:80", "single", " example.test", "a.test\n", "a.123", "é.test",
++        "a-.test", "-a.test", "a.\xff"}) {
++    EXPECT_EQ(CheckHost(host), Verdict::kInvalid);
++  }
++  EXPECT_EQ(CheckHost(std::string("a.b\0c", 5)), Verdict::kInvalid);
++  EXPECT_EQ(DecodeVerdict(253), Verdict::kUnavailable);
++}
++
++TEST(AegisSiteRules, HostLengthLimits) {
++  const std::string label(63, 'x');
++  const auto longest =
++      label + "." + label + "." + label + "." + std::string(61, 'a');
++  ASSERT_EQ(longest.size(), 253u);
++  EXPECT_EQ(CheckHost(longest), Verdict::kNoMatch);
++  EXPECT_EQ(CheckHost(longest + "."), Verdict::kNoMatch);
++  EXPECT_EQ(CheckHost(longest + "x"), Verdict::kInvalid);
++  EXPECT_EQ(CheckHost(longest + "x."), Verdict::kInvalid);
++  EXPECT_EQ(CheckHost(label + "x.test"), Verdict::kInvalid);
++}
++
++TEST(AegisSiteRules, UrlParsing) {
++  auto result = CheckUrl("https://TRACKER.example.test:8443/a?x=1#part");
++  EXPECT_EQ(result.host, "tracker.example.test");
++  EXPECT_EQ(result.verdict, Verdict::kReviewR1);
++  EXPECT_EQ(CheckUrl("https://docs.tracker.example.test/").verdict,
++            Verdict::kExceptionE1);
++  EXPECT_EQ(CheckUrl("https://example.test/?next=tracker.example.test").verdict,
++            Verdict::kNoMatch);
++  for (auto* input :
++       {"file:///tmp/x", "data:text/plain,test", "http://127.1/",
++        "https://tracker.example.test@other.test/", "https://", "http://[::1]",
++        "https:example.test", "https:///example.test", "http://@a.test",
++        "http://a.test:99999"}) {
++    EXPECT_EQ(CheckUrl(input).verdict, Verdict::kInvalid);
++  }
++  std::string limit = "https://example.test/";
++  limit.resize(4096, 'x');
++  EXPECT_EQ(CheckUrl(limit).verdict, Verdict::kNoMatch);
++  EXPECT_EQ(CheckUrl(limit + "x").verdict, Verdict::kInvalid);
++}
++}  // namespace
++}  // namespace aegis

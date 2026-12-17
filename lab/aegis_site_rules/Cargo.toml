@@ -1,0 +1,8 @@
+[package]
+name = "aegis_site_rules"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "../../src/brave/components/aegis_site_rules/policy/lib.rs"

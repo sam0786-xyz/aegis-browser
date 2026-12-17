@@ -1,0 +1,596 @@
+Component,Source directory,Declared license,License paths under src,SHA-256 in path order,Scanner result
+The Chromium Project,.,BSD-3-Clause,LICENSE,368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b,ALLOWED
+2-dim General Purpose FFT (Fast Fourier/Cosine/Sine Transform) Package,third_party/fft2d,FFT2D,third_party/fft2d/LICENSE,64a68ebd98d10064bfd8f6c8dc4fa094747bd33af191f694183ce163cba5c9b5,ALLOWED
+@bufbuild/protobuf,third_party/node,Apache-2.0,third_party/node/Apache-LICENSE-2.0.txt,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+@puppeteer/replay,third_party/devtools-frontend/src/front_end/third_party/puppeteer-replay,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/puppeteer-replay/package/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+@vscode/web-custom-data,third_party/devtools-frontend/src/front_end/third_party/vscode.web-custom-data,MIT,third_party/devtools-frontend/src/front_end/third_party/vscode.web-custom-data/package/LICENSE.md,c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383,ALLOWED
+Abseil,third_party/abseil-cpp,Apache-2.0,third_party/abseil-cpp/LICENSE,c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747,ALLOWED
+"Acorn, a tiny, fast JavaScript parser written in JavaScript.",third_party/devtools-frontend/src/front_end/third_party/acorn,MIT,third_party/devtools-frontend/src/front_end/third_party/acorn/package/LICENSE,76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7,ALLOWED
+adblock,brave/third_party/rust/adblock/v0_13,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/adblock-v0_13/LICENSE,3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+addchain,brave/third_party/rust/addchain/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/addchain-v0_2/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+adler2,third_party/rust/adler2/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/adler2-v2/LICENSE-APACHE,8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb,ALLOWED
+adss,brave/third_party/rust/adss/v0_2,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/adss-v0_2/LICENSE,1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+aead,brave/third_party/rust/aead/v0_5,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/aead-v0_5/LICENSE-APACHE,b1cf9a3333ca78152b859012cd4a804156e5243e9ca20ad1df7327ba5ea7405c,ALLOWED
+aes,brave/third_party/rust/aes/v0_8,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/aes-v0_8/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+aho-corasick,brave/third_party/rust/aho_corasick/v1,MIT,third_party/rust/chromium_crates_io/vendor/aho-corasick-v1/LICENSE-MIT,0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f,ALLOWED
+aho-corasick,third_party/rust/aho_corasick/v1,MIT,third_party/rust/chromium_crates_io/vendor/aho-corasick-v1/LICENSE-MIT,0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f,ALLOWED
+Alliance for Open Media Video Codec,third_party/libaom,"Alliance-for-Open-Media-Patent, BSD-2-Clause",third_party/libaom/source/libaom/LICENSE | third_party/libaom/source/libaom/PATENTS,4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2 | 661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61,"APPROVED[(Alliance-for-Open-Media-Patent, b/515617836)]"
+allocator-api2,brave/third_party/rust/allocator_api2/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/allocator-api2-v0_2/LICENSE-APACHE,20fe7b00e904ed690e3b9fd6073784d3fc428141dbd10b81c01fd143d0797f58,ALLOWED
+ANGLE,third_party/angle,BSD-3-Clause,third_party/angle/LICENSE,bf4da21bd20bcfb5b60b7ecc67fa864a79be049e21d6178076887f178dd6c71a,ALLOWED
+Anonymous Tokens,third_party/anonymous_tokens,Apache-2.0,third_party/anonymous_tokens/src/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+anyhow,third_party/rust/anyhow/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/anyhow-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+argon2,brave/third_party/argon2,CC0 1.0 or Apache 2.0,brave/third_party/argon2/src/LICENSE,220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e,UNKNOWN[CC0 1.0 or Apache 2.0]
+ARM_NEON_2_x86_SSE,third_party/neon_2_sse,BSD-Source-Code,third_party/neon_2_sse/src/LICENSE,7022f51b439a5915e933ecc270c83e24ca0cb2cceeb08b0132dcd4dbb03ed2dc,ALLOWED
+array-init,third_party/rust/array_init/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/array-init-v2/LICENSE-APACHE,c8d9a0d15dd76ca3bf277b6bf6da56799e266eac60bdc321a97ebc6d76d5153c,ALLOWED
+arrayref,brave/third_party/rust/arrayref/v0_3,BSD-2-Clause,brave/third_party/rust/chromium_crates_io/vendor/arrayref-v0_3/LICENSE,1bc7e6f475b3ec99b7e2643411950ae2368c250dd4c5c325f80f9811362a94a1,ALLOWED
+arrayvec,brave/third_party/rust/arrayvec/v0_7,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/arrayvec-v0_7/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+async-trait,brave/third_party/rust/async_trait/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/async-trait-v0_1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+autocfg,brave/third_party/rust/autocfg/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/autocfg-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+autocfg,third_party/rust/autocfg/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/autocfg-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+base-x,brave/third_party/rust/base_x/v0_2,MIT,brave/third_party/rust/chromium_crates_io/vendor/base-x-v0_2/LICENSE.md,a2adeac53cf61886406267e5b5e3668f5df9a1ffc11199d451bcf0970146814d,ALLOWED
+base64,third_party/rust/base64/v0_23,Apache-2.0,third_party/rust/chromium_crates_io/vendor/base64-v0_23/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+bech32,brave/third_party/rust/bech32/v0_11,MIT,brave/third_party/rust/bech32/v0_9/LICENSE,03d04f99d5770eaa11e287f45711e4682515ce85e6336ef864cdb0d624db1808,ALLOWED
+bech32,brave/third_party/rust/bech32/v0_9,MIT,brave/third_party/rust/bech32/v0_9/LICENSE,03d04f99d5770eaa11e287f45711e4682515ce85e6336ef864cdb0d624db1808,ALLOWED
+bigdecimal,brave/third_party/rust/bigdecimal/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/bigdecimal-v0_1/LICENSE-APACHE,fcb12f4b01595b4d3e46f9e4a4fe464f357568d4bca94673a7b0c5478114ab3a,ALLOWED
+bincode,brave/third_party/rust/bincode/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/bincode-v1/LICENSE.md,90d7e062634054e6866d3c81e6a2b3058a840e6af733e98e80bdfe1a7dec6912,ALLOWED
+bitcoin-core,brave/third_party/bitcoin-core,MIT License,brave/third_party/bitcoin-core/src/COPYING,a6331cd1f889397adfc0c3b0535682a20950c6cf8e5c712e9997a15ce98324e1,UNKNOWN[MIT License]
+bitflags,third_party/rust/bitflags/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/bitflags-v2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+bitvec,brave/third_party/rust/bitvec/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/bitvec-v1/LICENSE.txt,411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5,ALLOWED
+Blackmagic DeckLink SDK - Mac,third_party/decklink,BSL-1.0,third_party/decklink/LICENSE,43452b94e6aa0c2d076ad25b87f580c11571689d52f3aa1a1f7bdcab31a0bd15,ALLOWED
+blake2b_simd,brave/third_party/rust/blake2b_simd/v1,MIT,brave/third_party/rust/blake2b_simd/v1/LICENSE,27e0387973d6b8507cb15f825f6f26e0278d4d5857082c1f56b49a7b39a90183,ALLOWED
+block-buffer,brave/third_party/rust/block_buffer/v0_10,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/block-buffer-v0_10/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+block-buffer,brave/third_party/rust/block_buffer/v0_9,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/block-buffer-v0_9/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+bls-signatures,brave/third_party/rust/bls_signatures/v0_15,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/bls-signatures-v0_15/LICENSE-APACHE,b7f00e1abc34ecc56e458989cf06b6b5dc4c0127b266f97c7f26173efa85310f,ALLOWED
+bls12_381,brave/third_party/rust/bls12_381/v0_8,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/bls12_381-v0_8/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+BoringSSL,third_party/boringssl,"Apache-2.0, BSD-3-Clause",third_party/boringssl/src/LICENSE,827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f,ALLOWED
+BoringSSL,third_party/openscreen/src/third_party/boringssl,"Apache-2.0, BSD-3-Clause",third_party/boringssl/src/LICENSE,827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f,ALLOWED
+brave-miracl,brave/third_party/rust/brave_miracl/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/brave-miracl-v0_2/LICENSE,08d24ccea10cdd195e1dc5cbbb4cef5e133fda90ce67673e3ae8f21a1d317802,ALLOWED
+Brotli,third_party/brotli,MIT,third_party/brotli/LICENSE,3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94,ALLOWED
+byte-slice-cast,brave/third_party/rust/byte_slice_cast/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/byte-slice-cast-v1/LICENSE,c524732311819f888ce57b1b56148feaa6e9b1705fcb158e7e5d71554ccf39ed,ALLOWED
+bytemuck,third_party/rust/bytemuck/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/bytemuck-v1/LICENSE-APACHE,e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb,ALLOWED
+bytemuck_derive,third_party/rust/bytemuck_derive/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/bytemuck_derive-v1/LICENSE-APACHE,e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb,ALLOWED
+byteorder,third_party/rust/byteorder/v1,MIT,third_party/rust/chromium_crates_io/vendor/byteorder-v1/LICENSE-MIT,0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f,ALLOWED
+byteorder-lite,third_party/rust/byteorder_lite/v0_1,MIT,third_party/rust/chromium_crates_io/vendor/byteorder-lite-v0_1/LICENSE-MIT,0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f,ALLOWED
+bytes,brave/third_party/rust/bytes/v1,MIT,third_party/rust/chromium_crates_io/vendor/bytes-v1/LICENSE,45f522cacecb1023856e46df79ca625dfc550c94910078bd8aec6e02880b3d42,ALLOWED
+bytes,third_party/rust/bytes/v1,MIT,third_party/rust/chromium_crates_io/vendor/bytes-v1/LICENSE,45f522cacecb1023856e46df79ca625dfc550c94910078bd8aec6e02880b3d42,ALLOWED
+"C++ port of zxcvbn, an advanced password strength estimation library.",third_party/zxcvbn-cpp,MIT,third_party/zxcvbn-cpp/LICENSE.txt,1744e977d24e20e77b1e97d745fe43779430a1b84247b6c0e89d16e116e7ff92,ALLOWED
+calendrical_calculations,third_party/rust/calendrical_calculations/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/calendrical_calculations-v0_2/LICENSE,192ea857d1bff2b87c174de36cbae5c173234726c6b8eceab9790a535d7dbc95,ALLOWED
+cbc,brave/third_party/rust/cbc/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/cbc-v0_1/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+cfg-if,third_party/rust/cfg_if/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/cfg-if-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+chacha20,brave/third_party/rust/chacha20/v0_9,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/chacha20-v0_9/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+chacha20poly1305,brave/third_party/rust/chacha20poly1305/v0_10,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/chacha20poly1305-v0_10/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+challenge-bypass-ristretto,brave/third_party/rust/challenge_bypass_ristretto/v2,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/challenge-bypass-ristretto-v2/LICENSE,1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+chrono,brave/third_party/rust/chrono/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/chrono-v0_4/LICENSE.txt,46610329ff0b38effb9cb05979ff1ef761e465fed96b2eaca39e439d00129fd7,ALLOWED
+ciborium,brave/third_party/rust/ciborium/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/ciborium-v0_2/LICENSE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+ciborium-io,brave/third_party/rust/ciborium_io/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/ciborium-io-v0_2/LICENSE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+ciborium-ll,brave/third_party/rust/ciborium_ll/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/ciborium-ll-v0_2/LICENSE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+cid,brave/third_party/rust/cid/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/cid-v0_11/LICENSE,c1c9930ca38e756f9d7f9c7d7b76dcbc4618ded395b9b4a8fa4e103c30d11971,ALLOWED
+cipher,brave/third_party/rust/cipher/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/cipher-v0_4/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+CityHash,base/third_party/cityhash,MIT,base/third_party/cityhash/COPYING,3ed00dd93c75655599456c83cba2f69c6824fd53f24fc24206ba27b65057709d,ALLOWED
+CityHash,base/third_party/cityhash_v103,MIT,base/third_party/cityhash_v103/COPYING,3ed00dd93c75655599456c83cba2f69c6824fd53f24fc24206ba27b65057709d,ALLOWED
+CodeMirror 5,third_party/devtools-frontend/src/front_end/third_party/codemirror,MIT,third_party/devtools-frontend/src/front_end/third_party/codemirror/package/LICENSE,a3f2fe2ac6b471aa80c737c5d283dd049bdc903a73835ee6d4d2cac02fdd53bf,ALLOWED
+CodeMirror 6,third_party/devtools-frontend/src/front_end/third_party/codemirror.next,MIT,third_party/devtools-frontend/src/front_end/third_party/codemirror.next/LICENSE,aa8f65819a471c1a25fb3c0816c5a75e45f009b7899d292ee3cc70d9dbdd8f7e,ALLOWED
+codespan-reporting,third_party/rust/codespan_reporting/v0_13,Apache-2.0,third_party/rust/chromium_crates_io/vendor/codespan-reporting-v0_13/LICENSE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+Compact Encoding Detection,third_party/ced,Apache-2.0,third_party/ced/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+Compact Language Detector v3,third_party/cld_3,Apache-2.0,third_party/cld_3/LICENSE,c2d13ec3b431617beb314705c0f42d17ca579eed00032ed8a13dbcd23fc9bdd5,ALLOWED
+const_format,brave/third_party/rust/const_format/v0_2,Zlib,brave/third_party/rust/chromium_crates_io/vendor/const_format-v0_2/LICENSE-ZLIB.md,c1e018d60dd011b335b5280b919bd3a75dbba81c6fbe24e2fc90cb235bdb6883,ALLOWED
+const_format_proc_macros,brave/third_party/rust/const_format_proc_macros/v0_2,Zlib,brave/third_party/rust/chromium_crates_io/vendor/const_format_proc_macros-v0_2/LICENSE-ZLIB.md,c1e018d60dd011b335b5280b919bd3a75dbba81c6fbe24e2fc90cb235bdb6883,ALLOWED
+constant_time_eq,brave/third_party/rust/constant_time_eq/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/constant_time_eq-v0_2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+convert_case,brave/third_party/rust/convert_case/v0_4,MIT,brave/third_party/rust/convert_case/v0_4/LICENSE,797087750c4103075e96bb7a60202a040812f8679ae2f7263148a1cc0b298d28,ALLOWED
+Core ML Tools,third_party/coremltools,BSD-3-Clause,third_party/coremltools/mlmodel/format/LICENSE,86627e93ac1b8c98c848e41d52bca8d71bfe614cc65a031574f54fcd5137710d,ALLOWED
+core2,brave/third_party/rust/core2/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/core2-v0_4/LICENSE-APACHE,c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08,ALLOWED
+core_maths,third_party/rust/core_maths/v0_1,MIT,third_party/rust/chromium_crates_io/vendor/core_maths-v0_1/LICENSE,9ebf8c4cc0b735ca13a766451f7b8097db3185975ceb2ba94b5abf439156a91f,ALLOWED
+corez,brave/third_party/rust/corez/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/corez-v0_1/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+cpufeatures,brave/third_party/rust/cpufeatures/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/cpufeatures-v0_2/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+cpuinfo,third_party/cpuinfo,BSD-2-Clause,third_party/cpuinfo/src/LICENSE,8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70,ALLOWED
+CrabbyAvif - Library for decoding AVIF files.,third_party/crabbyavif,Apache-2.0,third_party/crabbyavif/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+Crashpad,third_party/crashpad,Apache-2.0,third_party/crashpad/crashpad/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+CRC32C,third_party/crc32c,BSD-3-Clause,third_party/crc32c/src/LICENSE,a1f30b77c01e0995fa32a00119e00749e8731ee8a3c4c3549bce74083c72b0b6,ALLOWED
+crc32fast,third_party/rust/crc32fast/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/crc32fast-v1/LICENSE-APACHE,c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08,ALLOWED
+crunchy,brave/third_party/rust/crunchy/v0_2,MIT,brave/third_party/rust/chromium_crates_io/vendor/crunchy-v0_2/LICENSE,3eab77734a181b2a2e8418af9004f960f715f04aac4d76a26cf774f63a7b13d1,ALLOWED
+crypto-common,brave/third_party/rust/crypto_common/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/crypto-common-v0_1/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+crypto-mac,brave/third_party/rust/crypto_mac/v0_11,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/crypto-mac-v0_11/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+"CSP Evaluator Core Library, a tool that allows developers to check if a Content Security Policy (CSP) serves as mitigation against XSS attacks",third_party/devtools-frontend/src/front_end/third_party/csp_evaluator,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/csp_evaluator/package/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+cssparser,brave/third_party/rust/cssparser/v0_35,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/cssparser-v0_35/LICENSE,fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+cssparser-macros,brave/third_party/rust/cssparser_macros/v0_6,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/cssparser-macros-v0_6/LICENSE,fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+curve25519-dalek,brave/third_party/rust/curve25519_dalek/v4,BSD-3-Clause,brave/third_party/rust/chromium_crates_io/vendor/curve25519-dalek-v4/LICENSE,cca0bd3c4fcdba74145ef9d49c62337e2c9fbf9368288f11d0547f1b0273219f,ALLOWED
+cxx,third_party/rust/cxx/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/cxx-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+cxxbridge-macro,third_party/rust/cxxbridge_macro/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/cxxbridge-macro-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+d3,third_party/d3,ISC,third_party/d3/src/LICENSE,3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4,ALLOWED
+data-encoding,brave/third_party/rust/data_encoding/v2,MIT,brave/third_party/rust/chromium_crates_io/vendor/data-encoding-v2/LICENSE,b68ad1a3367b825447089e1f8d6829b97f47a89eb78d2f4ebaef4672f5606186,ALLOWED
+data-encoding-macro,brave/third_party/rust/data_encoding_macro/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/data-encoding-macro-v0_1/LICENSE,b68ad1a3367b825447089e1f8d6829b97f47a89eb78d2f4ebaef4672f5606186,ALLOWED
+data-encoding-macro-internal,brave/third_party/rust/data_encoding_macro_internal/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/data-encoding-macro-internal-v0_1/LICENSE,b68ad1a3367b825447089e1f8d6829b97f47a89eb78d2f4ebaef4672f5606186,ALLOWED
+dav1d is an AV1 decoder :),third_party/dav1d,BSD-2-Clause,third_party/dav1d/LICENSE,2da4494d2a8b5c742afbb905b10621e40129284c977ac138e3081ed0d9d83aed,ALLOWED
+Dawn,third_party/dawn,BSD-3-Clause,third_party/dawn/LICENSE,1c43dfd13b306e5bac47839ea90cd1882249a75c92963ade400d4c1165e42228,ALLOWED
+Dependencies sourced from the upstream `chromium` repository,third_party/devtools-frontend/src/front_end/third_party/chromium,BSD-3-Clause,third_party/devtools-frontend/src/front_end/third_party/chromium/LICENSE,ff11d445fb41a1087c7630e120ab15f1a2cb67c1b707173cb494141805fca35e,ALLOWED
+derive_more,brave/third_party/rust/derive_more/v0_99,MIT,brave/third_party/rust/chromium_crates_io/vendor/derive_more-v0_99/LICENSE,8a35369f3ca263b3c62fbb5032947e53b6bfebc6c8a4d1bb982de1c069f6fba5,ALLOWED
+derive_more,brave/third_party/rust/derive_more/v2,MIT,brave/third_party/rust/chromium_crates_io/vendor/derive_more-v2/LICENSE,8a35369f3ca263b3c62fbb5032947e53b6bfebc6c8a4d1bb982de1c069f6fba5,ALLOWED
+derive_more-impl,brave/third_party/rust/derive_more_impl/v2,MIT,brave/third_party/rust/chromium_crates_io/vendor/derive_more-impl-v2/LICENSE,8a35369f3ca263b3c62fbb5032947e53b6bfebc6c8a4d1bb982de1c069f6fba5,ALLOWED
+derivre,third_party/rust/derivre/v0_3,MIT,third_party/rust/chromium_crates_io/vendor/derivre-v0_3/LICENSE,c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383,ALLOWED
+Devtools-Frontend,third_party/devtools-frontend,BSD-3-Clause,third_party/devtools-frontend/src/LICENSE,ff11d445fb41a1087c7630e120ab15f1a2cb67c1b707173cb494141805fca35e,ALLOWED
+digest,brave/third_party/rust/digest/v0_10,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/digest-v0_10/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+digest,brave/third_party/rust/digest/v0_9,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/digest-v0_9/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+diplomat,third_party/rust/diplomat/v0_16,Apache-2.0,third_party/rust/chromium_crates_io/vendor/diplomat-v0_16/LICENSE-APACHE,639c20c7f14fb122750d5ad1a6cfb116d9bf8d103e709ee40949e5a12a731666,ALLOWED
+diplomat,third_party/rust/diplomat/v0_17,Apache-2.0,third_party/rust/chromium_crates_io/vendor/diplomat-v0_17/LICENSE-APACHE,639c20c7f14fb122750d5ad1a6cfb116d9bf8d103e709ee40949e5a12a731666,ALLOWED
+diplomat-runtime,third_party/rust/diplomat_runtime/v0_16,Apache-2.0,third_party/rust/chromium_crates_io/vendor/diplomat-runtime-v0_16/LICENSE-APACHE,639c20c7f14fb122750d5ad1a6cfb116d9bf8d103e709ee40949e5a12a731666,ALLOWED
+diplomat_core,third_party/rust/diplomat_core/v0_16,Apache-2.0,third_party/rust/chromium_crates_io/vendor/diplomat_core-v0_16/LICENSE-APACHE,639c20c7f14fb122750d5ad1a6cfb116d9bf8d103e709ee40949e5a12a731666,ALLOWED
+diplomat_core,third_party/rust/diplomat_core/v0_17,Apache-2.0,third_party/rust/chromium_crates_io/vendor/diplomat_core-v0_17/LICENSE-APACHE,639c20c7f14fb122750d5ad1a6cfb116d9bf8d103e709ee40949e5a12a731666,ALLOWED
+displaydoc,third_party/rust/displaydoc/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/displaydoc-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+dragonbox,third_party/dragonbox,"Apache-with-LLVM-Exception, BSL-1.0",third_party/dragonbox/src/LICENSE-Apache2-LLVM | third_party/dragonbox/src/LICENSE-Boost,9e45e856bedccee9f67254082ca11851d954de2fed7448c4bed19ad9aab99a91 | c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566,ALLOWED
+dtoa,brave/third_party/rust/dtoa/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/dtoa-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+dtoa-short,brave/third_party/rust/dtoa_short/v0_3,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/dtoa-short-v0_3/LICENSE,1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+ego-tree,brave/third_party/rust/ego_tree/v0_10,ISC,brave/third_party/rust/chromium_crates_io/vendor/ego-tree-v0_10/LICENSE,c6a4ae2a0565d17ac7fccae808275596fc5959ffdf507107d001bc4669189e45,ALLOWED
+either,brave/third_party/rust/either/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/either-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+either,third_party/rust/either/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/either-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+Emoji Segmenter,third_party/emoji-segmenter,Apache-2.0,third_party/emoji-segmenter/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+encoding_rs,brave/third_party/rust/encoding_rs/v0_8,"Apache-2.0, BSD-3-Clause",brave/third_party/rust/chromium_crates_io/vendor/encoding_rs-v0_8/LICENSE-APACHE | brave/third_party/rust/chromium_crates_io/vendor/encoding_rs-v0_8/LICENSE-WHATWG,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 | 838118388fe5c2e7f1dbbaeed13e1c7f3ebf88be91319c7c1d77c18e987d1a50,ALLOWED
+equivalent,brave/third_party/rust/equivalent/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/equivalent-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+equivalent,third_party/rust/equivalent/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/equivalent-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+ethash,brave/third_party/ethash,Apache-2.0,brave/third_party/ethash/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+Expat XML Parser,third_party/expat,MIT,third_party/expat/src/expat/COPYING,31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87,ALLOWED
+extended,third_party/rust/extended/v0_1,MIT,third_party/rust/chromium_crates_io/vendor/extended-v0_1/LICENSE.txt,25a0874d15e7c834a47c3adc80901edb2219759254992023ef1010c3065413d5,ALLOWED
+FarmHash,third_party/farmhash,MIT,third_party/farmhash/src/COPYING,4162dd091caae234f72d3b57e138174f733e736b2430a4c51b098b17d866fcb6,ALLOWED
+fast_float,third_party/fast_float,MIT,third_party/fast_float/src/LICENSE-MIT,e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6,ALLOWED
+fdeflate,third_party/rust/fdeflate/v0_3,Apache-2.0,third_party/rust/chromium_crates_io/vendor/fdeflate-v0_3/LICENSE-APACHE,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+federated-compute,third_party/federated_compute,Apache-2.0,third_party/federated_compute/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+feed-rs,brave/third_party/rust/feed_rs/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/feed-rs-v1/LICENSE-MIT,585ce41ccb25491e0c8121b726b8737d0b020c7ff4e7ea5d7a7b33043004c0d6,ALLOWED
+ff,brave/third_party/rust/ff/v0_13,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/ff-v0_13/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+ff_derive,brave/third_party/rust/ff_derive/v0_13,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+ffmpeg,third_party/ffmpeg,"bsd-2-clause, bsd-3-clause, isc, lgpl-2.1, mit",third_party/ffmpeg/CREDITS.chromium,da59f1d15b847f3b3eb75e9a8bec427017ec5123591373f9109494a800556733,ALLOWED
+fft,third_party/webrtc/modules/third_party/fft,dtoa,third_party/webrtc/modules/third_party/fft/LICENSE,6fdbabd2c95c5efc6f1e46175278239afb9343120a3022ed0e0cb04267a6aeb3,ALLOWED
+Fiat-Crypto: Synthesizing Correct-by-Construction Code for Cryptographic Primitives,third_party/boringssl/src/third_party/fiat,Apache-2.0,third_party/boringssl/src/third_party/fiat/LICENSE,9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f,ALLOWED
+fixed_decimal,third_party/rust/fixed_decimal/v0_7,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/fixed_decimal-v0_7/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+flac,third_party/flac,BSD-3-Clause,third_party/flac/COPYING.Xiph,6e58d3036f05e2a0d58af854c12a505ddbe75011d71a598a2170987f3b15408d,ALLOWED
+flatbuffers,brave/third_party/rust/flatbuffers/v25,Apache-2.0,brave/third_party/rust/flatbuffers/v25/LICENSE,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+FlatBuffers,third_party/flatbuffers,Apache-2.0,third_party/flatbuffers/LICENSE,7ec9661a8afafab1eee3523d6f1a193eff76314a5ab10b4ce96aefd87621b0c3,ALLOWED
+flate2,third_party/rust/flate2/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/flate2-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+fnv,brave/third_party/rust/fnv/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/fnv-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+foldhash,third_party/rust/foldhash/v0_2,Zlib,third_party/rust/chromium_crates_io/vendor/foldhash-v0_2/LICENSE,b1181a40b2a7b25cf66fd01481713bc1005df082c53ef73e851e55071b102744,ALLOWED
+font-types,third_party/rust/font_types/v0_12,Apache-2.0,third_party/rust/chromium_crates_io/vendor/font-types-v0_12/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+FP16,third_party/fp16,MIT,third_party/fp16/LICENSE,c91377adafa2f498211a4fe017788e20c38892124673860f068f2919c289193d,ALLOWED
+fpe,brave/third_party/rust/fpe/v0_6,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/fpe-v0_6/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+FreeType,third_party/freetype,FTL,third_party/freetype/src/docs/FTL.TXT,5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f,ALLOWED
+funty,brave/third_party/rust/funty/v2,MIT,brave/third_party/rust/chromium_crates_io/vendor/funty-v2/LICENSE.txt,f790cc576999f5998c766d3d26d7d64dc368e805a98461484f65e8d961ec6d9f,ALLOWED
+futf,brave/third_party/rust/futf/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futf-v0_1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+futures,brave/third_party/rust/futures/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-channel,brave/third_party/rust/futures_channel/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-channel-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-core,brave/third_party/rust/futures_core/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-core-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-executor,brave/third_party/rust/futures_executor/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-executor-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-io,brave/third_party/rust/futures_io/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-io-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-macro,brave/third_party/rust/futures_macro/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-macro-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-retry,brave/third_party/rust/futures_retry/v0_5,Apache-2.0,brave/third_party/rust/futures_retry/v0_5/crate/LICENSE-APACHE,60c79d828fb823eca219a8132e8db9321efd3da86bdb351145a3de717fc712d3,ALLOWED
+futures-sink,brave/third_party/rust/futures_sink/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-sink-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-task,brave/third_party/rust/futures_task/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-task-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+futures-timer,brave/third_party/rust/futures_timer/v3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-timer-v3/LICENSE-APACHE,7cfd738c53d61c79f07e348f622bf7707c9084237054d37fbe07788a75f5881c,ALLOWED
+futures-util,brave/third_party/rust/futures_util/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/futures-util-v0_3/LICENSE-APACHE,275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427,ALLOWED
+FXDiv,third_party/fxdiv,MIT,third_party/fxdiv/src/LICENSE,7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3,ALLOWED
+fxhash,brave/third_party/rust/fxhash/v0_2,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+gemmlowp,third_party/gemmlowp,Apache-2.0,third_party/gemmlowp/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+General Purpose FFT (Fast Fourier/Cosine/Sine Transform) Package,third_party/webrtc/common_audio/third_party/ooura,LicenseRef-takuya-ooura,third_party/webrtc/common_audio/third_party/ooura/LICENSE,25b7731b70c77ecd5f3bb19303fbaa99be18860f81d44f71da670fdcd04829db,ALLOWED
+generic-array,brave/third_party/rust/generic_array/v0_14,MIT,brave/third_party/rust/chromium_crates_io/vendor/generic-array-v0_14/LICENSE,ad4fcfaf8d5b12b97409c137a03d4a4e4b21024c65c54f976cc3b609c1bd5b0f,ALLOWED
+getopts,brave/third_party/rust/getopts/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/getopts-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+getrandom_or_panic,brave/third_party/rust/getrandom_or_panic/v0_0_3,BSD-3-Clause,brave/third_party/rust/getrandom_or_panic/v0_0_3/LICENSE,116cdf5e64fc72068247d1bad520617df0bb595d1b7d71f04f7eb8c3868a86cb,ALLOWED
+getset,brave/third_party/rust/getset/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/getset-v0_1/LICENSE,002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1,ALLOWED
+Google Chrome Content Analysis Connector Agent SDK,third_party/content_analysis_sdk,BSD-3-Clause,third_party/content_analysis_sdk/LICENSE,7340f764102806e7e96b80a153a23debafb83dff600f08c27a84c6addefcc93f,ALLOWED
+Google Double Conversion,base/third_party/double_conversion,BSD-3-Clause,base/third_party/double_conversion/src/LICENSE,4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca,ALLOWED
+googleapis,third_party/federated_compute/third_party/googleapis,Apache-2.0,third_party/federated_compute/third_party/googleapis/src/LICENSE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+group,brave/third_party/rust/group/v0_13,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/group-v0_13/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+half,brave/third_party/rust/half/v2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/half-v2/LICENSE-APACHE,a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9,ALLOWED
+halo2_gadgets,brave/third_party/rust/halo2_gadgets/v0_5,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+halo2_legacy_pdqsort,brave/third_party/rust/halo2_legacy_pdqsort/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/halo2_legacy_pdqsort-v0_1/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+halo2_poseidon,brave/third_party/rust/halo2_poseidon/v0_1,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+halo2_proofs,brave/third_party/rust/halo2_proofs/v0_3,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+harfbuzz,third_party/harfbuzz,MIT-Modern-Variant,third_party/harfbuzz/src/COPYING,ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64,ALLOWED
+harfrust,third_party/rust/harfrust/v0_15,MIT,third_party/rust/chromium_crates_io/vendor/harfrust-v0_15/LICENSE,3a7c3f0b887abb7c638faf022d29257418458614c6724b120ceeffb279f9c7d2,ALLOWED
+hashbrown,brave/third_party/rust/hashbrown/v0_12,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/hashbrown-v0_12/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+hashbrown,brave/third_party/rust/hashbrown/v0_16,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/hashbrown-v0_16/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+hashbrown,third_party/rust/hashbrown/v0_17,Apache-2.0,third_party/rust/chromium_crates_io/vendor/hashbrown-v0_17/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+heck,third_party/rust/heck/v0_5,Apache-2.0,third_party/rust/chromium_crates_io/vendor/heck-v0_5/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+Highway: C++ library for SIMD,third_party/highway,Apache-2.0,third_party/highway/LICENSE,43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1,ALLOWED
+hkdf,brave/third_party/rust/hkdf/v0_11,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/hkdf-v0_11/LICENSE-APACHE,59013a5c8d3a19c26a457579105915a5d51bb0c09d579f8cdedf12e4203c3018,ALLOWED
+hmac,brave/third_party/rust/hmac/v0_11,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/hmac-v0_11/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+hmac,brave/third_party/rust/hmac/v0_12,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/hmac-v0_12/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+hmac-sha256,third_party/rust/hmac_sha256/v1,ISC,third_party/rust/chromium_crates_io/vendor/hmac-sha256-v1/LICENSE,6f4e2de03c87fde1f0d4481b5a6358f9d2ba1f4bf8ed331d8f2d2fc4579b4747,ALLOWED
+html5ever,brave/third_party/rust/html5ever/v0_35,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/html5ever-v0_35/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+http,brave/third_party/rust/http/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/http-v1/LICENSE-APACHE,8bb1b50b0e5c9399ae33bd35fab2769010fa6c14e8860c729a52295d84896b7a,ALLOWED
+hunspell,third_party/hunspell,MPL-1.1,third_party/hunspell/src/COPYING.MPL,53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f,ALLOWED
+iamf_tools,third_party/iamf_tools,"Apache-2.0, BSD-3-Clause, BSD-3-Clause-Clear-with-Alliance-for-Open-Media-Patent",third_party/iamf_tools/src/LICENSE,104b93b624b76216fef6d00ca2cf522c209031ba0085e99a8a7f1b92bc9a6d62,UNKNOWN[BSD-3-Clause-Clear-with-Alliance-for-Open-Media-Patent]
+icu,third_party/icu,"MIT, BSD-2-Clause, BSD-3-Clause, HPND-sell-variant, ICU, MIT-0, NAIST-2003, Unicode-3.0",third_party/icu/LICENSE,e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af,ALLOWED
+icu_calendar,third_party/rust/icu_calendar/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_calendar-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_capi,third_party/rust/icu_capi/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_capi-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_collections,third_party/rust/icu_collections/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_collections-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_decimal,third_party/rust/icu_decimal/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_decimal-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_locale,third_party/rust/icu_locale/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_locale-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_locale_core,third_party/rust/icu_locale_core/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_locale_core-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_locale_fallback,third_party/rust/icu_locale_fallback/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_locale_fallback-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_normalizer,third_party/rust/icu_normalizer/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_normalizer-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_pattern,third_party/rust/icu_pattern/v0_5,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_pattern-v0_5/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_plurals,third_party/rust/icu_plurals/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_plurals-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_properties,third_party/rust/icu_properties/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_properties-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_provider,third_party/rust/icu_provider/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_provider-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+icu_provider_adapters,third_party/rust/icu_provider_adapters/v2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/icu_provider_adapters-v2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+idna,brave/third_party/rust/idna/v1,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+image,third_party/rust/image/v0_25,Apache-2.0,third_party/rust/chromium_crates_io/vendor/image-v0_25/LICENSE-APACHE,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+impl-trait-for-tuples,brave/third_party/rust/impl_trait_for_tuples/v0_2,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+In line A-law and u-law conversion routines,third_party/webrtc/modules/third_party/g711,LicenseRef-Public-Domain-SpanDSP,third_party/webrtc/modules/third_party/g711/LICENSE,b29c8f13f91feb2dab7d6655444369fa9f29c0d7121a52dab90ff97e40343a85,ALLOWED
+incremental-font-transfer,third_party/rust/incremental_font_transfer/v0_10,Apache-2.0,third_party/rust/chromium_crates_io/vendor/incremental-font-transfer-v0_10/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+incrementalmerkletree,brave/third_party/rust/incrementalmerkletree/v0_8,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/incrementalmerkletree-v0_8/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+indexmap,brave/third_party/rust/indexmap/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/indexmap-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+indexmap,brave/third_party/rust/indexmap/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/indexmap-v2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+indexmap,third_party/rust/indexmap/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/indexmap-v2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+Ink,third_party/ink,Apache-2.0,third_party/ink/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+inout,brave/third_party/rust/inout/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/inout-v0_1/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+inspector protocol,third_party/inspector_protocol,BSD-3-Clause,third_party/inspector_protocol/LICENSE,b9be92f13356083392d97da13cab8ae543c7911f44eff5289b693da8b17b9e08,ALLOWED
+inspector protocol,v8/third_party/inspector_protocol,BSD-3-Clause,v8/third_party/inspector_protocol/LICENSE,450ebb9e9e50c2809d9ca581931fc8946d8d5aa0c8c35aae9ac471342fe4a88e,ALLOWED
+International Phone Number Library,third_party/libphonenumber,Apache-2.0,third_party/libphonenumber/LICENSE,a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9,ALLOWED
+intl-messageformat,third_party/devtools-frontend/src/front_end/third_party/intl-messageformat,BSD-3-Clause,third_party/devtools-frontend/src/front_end/third_party/intl-messageformat/LICENSE,0212e9ffd60f4c2e05426ac172b91266256b9ff4c0f0156e85b761a1d6f5e17f,ALLOWED
+ipcz,third_party/ipcz,BSD-3-Clause,third_party/ipcz/LICENSE,8938c6deca58d85570c8887b6abf2c415e444299b7ec8752fcdb4e40935d8794,ALLOWED
+itertools,brave/third_party/rust/itertools/v0_14,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/itertools-v0_14/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+itertools,third_party/rust/itertools/v0_14,Apache-2.0,third_party/rust/chromium_crates_io/vendor/itertools-v0_14/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+itoa,third_party/rust/itoa/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/itoa-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+ixdtf,third_party/rust/ixdtf/v0_6,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/ixdtf-v0_6/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+jpeg-encoder,third_party/rust/jpeg_encoder/v0_7,"Apache-2.0, IJG",third_party/rust/chromium_crates_io/vendor/jpeg-encoder-v0_7/LICENSE-APACHE | third_party/rust/chromium_crates_io/vendor/jpeg-encoder-v0_7/LICENSE-IJG,85a884980abd6032fc6b5439ba918ab16db9ac9051b5cf18db9c27c587df07c0 | a21e92ec88aefc6823f0c51994783571a849e8d9b43d9ade61ec9d886776721e,ALLOWED
+json5,third_party/devtools-frontend/src/front_end/third_party/json5,MIT,third_party/devtools-frontend/src/front_end/third_party/json5/LICENSE,53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927,ALLOWED
+jsoncpp,third_party/jsoncpp,JsonCPP,third_party/jsoncpp/LICENSE,76c45ece83a26117f86f4e349e7df118708e061e87225328fb478ce1e8b3eb86,ALLOWED
+jsoncpp,third_party/openscreen/src/third_party/jsoncpp,MIT,third_party/jsoncpp/LICENSE,76c45ece83a26117f86f4e349e7df118708e061e87225328fb478ce1e8b3eb86,ALLOWED
+jubjub,brave/third_party/rust/jubjub/v0_10,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/jubjub-v0_10/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+jxl,third_party/rust/jxl/v0_8,BSD-3-Clause,third_party/rust/chromium_crates_io/vendor/jxl-v0_8/LICENSE,8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede,ALLOWED
+jxl-gainmap,third_party/rust/jxl_gainmap/v0_8,BSD-3-Clause,third_party/rust/chromium_crates_io/vendor/jxl-gainmap-v0_8/LICENSE,8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede,ALLOWED
+jxl_macros,third_party/rust/jxl_macros/v0_8,BSD-3-Clause,third_party/rust/chromium_crates_io/vendor/jxl_macros-v0_8/LICENSE,8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede,ALLOWED
+jxl_simd,third_party/rust/jxl_simd/v0_8,BSD-3-Clause,third_party/rust/chromium_crates_io/vendor/jxl_simd-v0_8/LICENSE,8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede,ALLOWED
+jxl_transforms,third_party/rust/jxl_transforms/v0_8,BSD-3-Clause,third_party/rust/chromium_crates_io/vendor/jxl_transforms-v0_8/LICENSE,8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede,ALLOWED
+keccak,brave/third_party/rust/keccak/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/keccak-v0_1/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+kuchikiki,brave/third_party/rust/kuchikiki/v0_8,MIT,brave/third_party/rust/chromium_crates_io/vendor/kuchikiki-v0_8/LICENSE,23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3,ALLOWED
+lazy_static,third_party/rust/lazy_static/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/lazy_static-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+legacy-javascript,third_party/devtools-frontend/src/front_end/third_party/legacy-javascript,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/legacy-javascript/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+Lens Protos,third_party/lens_server_proto,BSD-3-Clause,third_party/lens_server_proto/LICENSE,a3775cb5f3e55a1a7fc417a6aed46048fe675d7377f88f143dab15694b9b2029,ALLOWED
+LevelDB: A Fast Persistent Key-Value Store,third_party/leveldatabase,BSD-3-Clause,third_party/leveldatabase/src/LICENSE,ccc19f1da0798ed666609b65a5b44dd8b3abe6fc08b9c0592eb76e82e174db19,ALLOWED
+libaddressinput,third_party/libaddressinput,Apache-2.0,third_party/libaddressinput/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+libc,third_party/rust/libc/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/libc-v0_2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+libgav1,third_party/libgav1,Apache-2.0,third_party/libgav1/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+libjpeg-turbo,third_party/libjpeg_turbo,"IJG, BSD-3-Clause",third_party/libjpeg_turbo/LICENSE.md.chromium,152a0f78d9c3a3afc09470cba1e66eabb915515cb121252d6c85c4ed6352a073,ALLOWED
+libm,brave/third_party/rust/libm/v0_2,MIT,third_party/rust/chromium_crates_io/vendor/libm-v0_2/LICENSE.txt,3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7,ALLOWED
+libm,third_party/rust/libm/v0_2,MIT,third_party/rust/chromium_crates_io/vendor/libm-v0_2/LICENSE.txt,3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7,ALLOWED
+libsrtp,third_party/libsrtp,BSD-3-Clause,third_party/libsrtp/LICENSE,8e19d42a1eec9561f3f347253ddf2e385c55f392f025bb0fd41b88dbf38db5ae,ALLOWED
+Libtess2,third_party/libtess2,SGI-B-2.0,third_party/libtess2/src/LICENSE.txt,582c43ef2eb5aba92c6fb92913194a966989ffb044aef5dee0e37590029a86a5,ALLOWED
+libusbx,third_party/libusb,LGPL-2.1,third_party/libusb/src/COPYING,5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a,ALLOWED
+libutf,third_party/utf,"Unicode-DFS-2015, MIT",third_party/utf/LICENSE,99a313b8c6296019863929983f56f997e285c0c18d9a3f6218fe28066cf8b5d0,ALLOWED
+libvpx,third_party/libvpx,"BSD-3-Clause, WebM-Project-Patent",third_party/libvpx/source/libvpx/LICENSE | third_party/libvpx/source/libvpx/PATENTS,8267348d5af1262c11d1a08de2f5afc77457755f1ac658627dd9acf71011d615 | cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c,ALLOWED
+libwally-core,brave/third_party/bip39wally-core-native,MIT,brave/third_party/bip39wally-core-native/LICENSE,09fc4a59f4c599ebb90501a2244ad9eacf642b5e57ed4ef247e438aaa849f793,ALLOWED
+libxml,third_party/libxml,MIT,third_party/libxml/src/Copyright,5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626,ALLOWED
+libxslt,third_party/libxslt,X11,third_party/libxslt/src/Copyright,7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819,ALLOWED
+libyuv,third_party/libyuv,BSD-3-Clause,third_party/libyuv/LICENSE,2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f,ALLOWED
+libzip,third_party/libzip,BSD-3-Clause,third_party/libzip/LICENSE,0b052dcaa4b084c41fd5ba28c8ca4c54e24750d34ac9a07c758d3ea88aa0ea93,ALLOWED
+lifeguard,brave/third_party/rust/lifeguard/v0_6,MIT,brave/third_party/rust/chromium_crates_io/vendor/lifeguard-v0_6/LICENSE,a38dfd07c6a76335099cf9f299ccd3ef6e4c60b9d16f4acbc0ef80692284f234,ALLOWED
+Lighthouse,third_party/devtools-frontend/src/front_end/third_party/lighthouse,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/lighthouse/LICENSE,7ec9661a8afafab1eee3523d6f1a193eff76314a5ab10b4ce96aefd87621b0c3,ALLOWED
+Lighthouse i18n.js,third_party/devtools-frontend/src/front_end/third_party/i18n,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/i18n/LICENSE,7ec9661a8afafab1eee3523d6f1a193eff76314a5ab10b4ce96aefd87621b0c3,ALLOWED
+Lit,third_party/devtools-frontend/src/front_end/third_party/lit,BSD-3-Clause,third_party/devtools-frontend/src/front_end/third_party/lit/LICENSE,45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1,ALLOWED
+Lit,third_party/lit,BSD-3-Clause,third_party/lit/LICENSE,45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1,ALLOWED
+Lit,third_party/node,BSD-3-Clause,third_party/node/node_modules/lit/LICENSE,45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1,ALLOWED
+litemap,third_party/rust/litemap/v0_8,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/litemap-v0_8/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+LiteRT,third_party/litert,Apache-2.0,third_party/litert/LICENSE,c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7,ALLOWED
+llguidance,third_party/rust/llguidance/v1,MIT,third_party/rust/chromium_crates_io/vendor/llguidance-v1/LICENSE,c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383,ALLOWED
+llvm-libc,third_party/llvm-libc,"Apache-with-LLVM-Exception, NCSA",third_party/llvm-libc/src/LICENSE.TXT,ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47,ALLOWED
+lock_api,brave/third_party/rust/lock_api/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/lock_api-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+log,third_party/rust/log/v0_4,Apache-2.0,third_party/rust/chromium_crates_io/vendor/log-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+lol_html,brave/third_party/rust/lol_html/v2,BSD-3-Clause,brave/third_party/rust/chromium_crates_io/vendor/lol_html-v2/LICENSE,e4ddaa9d7391bb9536fcb8c59b570a8b85a0bf6da54df5b3b26f098f6f99c9cc,ALLOWED
+Lottie Web,third_party/lottie,MIT,third_party/lottie/LICENSE,0d4077a7055ead389c4c5a9a6ac4bb8b784fc6e9e37be2caf544fcceed26cb16,ALLOWED
+LZMA SDK,third_party/lzma_sdk,LZMA-SDK-9.22,third_party/lzma_sdk/LICENSE,7de6196d9c03ec05e626d4fe7ab86a9c900f11d73176a816423fc14e0a1ee0de,ALLOWED
+mac,brave/third_party/rust/mac/v0_1,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+Marked,third_party/devtools-frontend/src/front_end/third_party/marked,"BSD-3-Clause, MIT",third_party/devtools-frontend/src/front_end/third_party/marked/LICENSE,91968bf678e8c3d94ebf8596e98ca9cb5fca1c6555b53f721a940cb50f1b3d66,ALLOWED
+markup5ever,brave/third_party/rust/markup5ever/v0_35,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/markup5ever-v0_35/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+match_token,brave/third_party/rust/match_token/v0_35,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+Material color utilities,third_party/material_color_utilities,Apache-2.0,third_party/material_color_utilities/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+maybe-rayon,brave/third_party/rust/maybe_rayon/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/maybe-rayon-v0_1/LICENSE,3b2dbf86845042813be71eecfea49de557bb4ea908b9b15f5b285259714fa183,ALLOWED
+Mediapipe Tasks Vision,third_party/node,Apache-2.0,third_party/node/Apache-LICENSE-2.0.txt,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+memchr,third_party/rust/memchr/v2,MIT,third_party/rust/chromium_crates_io/vendor/memchr-v2/LICENSE-MIT,0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f,ALLOWED
+memuse,brave/third_party/rust/memuse/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/memuse-v0_2/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+merlin,brave/third_party/rust/merlin/v3,MIT,brave/third_party/rust/chromium_crates_io/vendor/merlin-v3/LICENSE.txt,a23decac74ff35091240ea623bdad2c867ca5054cd1b9e4a848e4628d0c92689,ALLOWED
+messageformat,third_party/node,Apache-2.0,third_party/node/Apache-LICENSE-2.0.txt,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+Metrics Protos,third_party/metrics_proto,BSD-3-Clause,third_party/metrics_proto/LICENSE,9f9a3a4b074f0fcf4879a5b48eb268a17a65a54dc7f943ba40c755378cbe200d,ALLOWED
+Microsoft Authentication Library for JavaScript (MSAL.js) for Browser-Based Single-Page Applications,third_party/node,MIT,third_party/node/node_modules/@azure/msal-browser/LICENSE,c544adf8f0d43453d9fdf6c11da19605d12d89806a7870653169b8cc97f5bb53,ALLOWED
+mime,brave/third_party/rust/mime/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/mime-v0_3/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+miniz_oxide,third_party/rust/miniz_oxide/v0_8,Apache-2.0,third_party/rust/chromium_crates_io/vendor/miniz_oxide-v0_8/LICENSE-APACHE.md,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+miniz_oxide,third_party/rust/miniz_oxide/v0_9,Apache-2.0,third_party/rust/chromium_crates_io/vendor/miniz_oxide-v0_9/LICENSE-APACHE.md,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+modp base64 decoder,third_party/modp_b64,BSD-3-Clause,third_party/modp_b64/LICENSE,d47e8390fb0d7ad4a18f26aedd6283c7ab6b5b4fabab536ccb4db7f9f6d90c08,ALLOWED
+moxcms,third_party/rust/moxcms/v0_8,Apache-2.0,third_party/rust/chromium_crates_io/vendor/moxcms-v0_8/LICENSE-APACHE.md,90bf2d659c43045111b65c733ab2a6d4cbcb422a098368c8c58a9ba3db4ed0c5,ALLOWED
+multibase,brave/third_party/rust/multibase/v0_9,MIT,brave/third_party/rust/multibase/v0_9/LICENSE,014b623cc1aa22b5effed71cddc6b95b60f9b6a3a68baf1a271d0f03426fe80b,ALLOWED
+multihash,brave/third_party/rust/multihash/v0_19,MIT,brave/third_party/rust/chromium_crates_io/vendor/multihash-v0_19/LICENSE,c1c9930ca38e756f9d7f9c7d7b76dcbc4618ded395b9b4a8fa4e103c30d11971,ALLOWED
+new_debug_unreachable,brave/third_party/rust/new_debug_unreachable/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/new_debug_unreachable-v1/LICENSE-MIT,f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4,ALLOWED
+nonempty,brave/third_party/rust/nonempty/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/nonempty-v0_11/LICENSE,e9a7f23bee03fd95309a52a27f3eb77ad8ba9910ec47871111dd80db4df41648,ALLOWED
+num-bigint,brave/third_party/rust/num_bigint/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/num-bigint-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-bigint,brave/third_party/rust/num_bigint/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/num-bigint-v0_3/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-bigint,brave/third_party/rust/num_bigint/v0_4,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-bigint-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-bigint,third_party/rust/num_bigint/v0_4,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-bigint-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-complex,third_party/rust/num_complex/v0_4,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-complex-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-derive,third_party/rust/num_derive/v0_4,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-derive-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-integer,brave/third_party/rust/num_integer/v0_1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-integer-v0_1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-integer,third_party/rust/num_integer/v0_1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-integer-v0_1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-traits,brave/third_party/rust/num_traits/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-traits-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+num-traits,third_party/rust/num_traits/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/num-traits-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+oak,third_party/oak,Apache-2.0,third_party/oak/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+Omnibox Protos,third_party/omnibox_proto,BSD-3-Clause,third_party/omnibox_proto/LICENSE,00aeab59bc8fbc9fc457feb487813a695120053ffe63dd56ba3191e9977f3880,ALLOWED
+once_cell,brave/third_party/rust/once_cell/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/once_cell-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+once_cell,third_party/rust/once_cell/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/once_cell-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+One Euro Filter,third_party/one_euro_filter,BSD-3-Clause,third_party/one_euro_filter/LICENSE,8bed129a6a15e631c93a624985e631eb62a55f7e072b78f4e1c3dde7c745283d,ALLOWED
+opaque-debug,brave/third_party/rust/opaque_debug/v0_3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/opaque-debug-v0_3/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+Open Screen Protocol Library,third_party/openscreen,BSD-3-Clause,third_party/openscreen/src/LICENSE,4df77ff8575f0b6053e0e02e1b60aa0b2e87e6aaaaa629a7111970e6c4a12e94,ALLOWED
+OpenH264,third_party/openh264,BSD-2-Clause,third_party/openh264/src/LICENSE,dd5c1c9668512530fa5a96e4c29ac4033d70a7eeb0eed7a42fddb6dd794ebdbb,ALLOWED
+opus,third_party/opus,Opus-Patent-BSD-3-Clause,third_party/opus/src/COPYING,01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551,ALLOWED
+orchard,brave/third_party/rust/orchard/v0_15,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/orchard-v0_15/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+ordered-float,third_party/rust/ordered_float/v5,MIT,third_party/rust/chromium_crates_io/vendor/ordered-float-v5/LICENSE-MIT,f7715d38a3fa1b4ac97c5729740752505a39cb92ee83ab5b102aeb5eaa7cdea4,ALLOWED
+OTS (OpenType Sanitizer),third_party/ots,BSD-3-Clause,third_party/ots/LICENSE,0d74de3c3cd3196a9ed1bc612cfd5f81d7509d66c4be34a50f99d61bd1ad00d4,ALLOWED
+pairing,brave/third_party/rust/pairing/v0_23,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/pairing-v0_23/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+parity-scale-codec,brave/third_party/rust/parity_scale_codec/v3,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/parity-scale-codec-v3/LICENSE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+parking_lot,brave/third_party/rust/parking_lot/v0_12,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/parking_lot-v0_12/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+parking_lot_core,brave/third_party/rust/parking_lot_core/v0_9,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/parking_lot_core-v0_9/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+pasta_curves,brave/third_party/rust/pasta_curves/v0_5,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/pasta_curves-v0_5/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+Paul Hsieh's SuperFastHash,base/third_party/superfasthash,BSD-3-Clause,base/third_party/superfasthash/LICENSE,90b2201c340cee36b40a443f949d9eb416f0a0d204c32d350aff87fedeb67ae8,ALLOWED
+PDFium,third_party/pdfium,"Apache-2.0, BSD-3-Clause",third_party/pdfium/LICENSE,1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9,ALLOWED
+percent-encoding,brave/third_party/rust/percent_encoding/v2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/percent-encoding-v2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+Perfetto,third_party/perfetto,"blessing, BSD-3-Clause, Apache-2.0",third_party/perfetto/LICENSE,9b569417be9f195f8ffa709a23836c4e0f880b2752b09653baa8a98d3b02db3a,ALLOWED
+PFFFT: a pretty fast FFT.,third_party/pffft,pffft,third_party/pffft/LICENSE,a46200592eb193853527250da098e6bb0c75424e7a2c7db8da526c4f301c3d88,ALLOWED
+phf,brave/third_party/rust/phf/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/phf-v0_11/LICENSE,0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38,ALLOWED
+phf_codegen,brave/third_party/rust/phf_codegen/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/phf_codegen-v0_11/LICENSE,0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38,ALLOWED
+phf_generator,brave/third_party/rust/phf_generator/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/phf_generator-v0_11/LICENSE,0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38,ALLOWED
+phf_macros,brave/third_party/rust/phf_macros/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/phf_macros-v0_11/LICENSE,0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38,ALLOWED
+phf_shared,brave/third_party/rust/phf_shared/v0_11,MIT,brave/third_party/rust/chromium_crates_io/vendor/phf_shared-v0_11/LICENSE,0ab4d106b6faac07fb6a051815fd1b4d862d730895e2d7d7358c2f13565e7a38,ALLOWED
+pin-project,brave/third_party/rust/pin_project/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/pin-project-v0_4/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+pin-project-internal,brave/third_party/rust/pin_project_internal/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/pin-project-internal-v0_4/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+pin-project-lite,brave/third_party/rust/pin_project_lite/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/pin-project-lite-v0_2/LICENSE-APACHE,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+pin-utils,brave/third_party/rust/pin_utils/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/pin-utils-v0_1/LICENSE-APACHE,a4db788775cb25f2da419a7ccd3f1f89c3d2cfa8748fb25257596b88183b4c77,ALLOWED
+png,third_party/rust/png/v0_18,Apache-2.0,third_party/rust/chromium_crates_io/vendor/png-v0_18/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+poly1305,brave/third_party/rust/poly1305/v0_8,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/poly1305-v0_8/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+Polymer,third_party/polymer,BSD-3-Clause,third_party/polymer/LICENSE.polymer,24699c6858472311aa9acc6c2b7112ff9de6e7792569158ba9e439deb0529ef6,ALLOWED
+potential_utf,third_party/rust/potential_utf/v0_1,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/potential_utf-v0_1/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+ppoprf,brave/third_party/rust/ppoprf/v0_4,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/ppoprf-v0_4/LICENSE,4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+precomputed-hash,brave/third_party/rust/precomputed_hash/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/precomputed-hash-v0_1/LICENSE,7ca6700600dfa9c9497bf5556365067daa802c871ea78239f129309c7a2048f7,ALLOWED
+primal-check,third_party/rust/primal_check/v0_3,Apache-2.0,third_party/rust/chromium_crates_io/vendor/primal-check-v0_3/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+Private Join and Compute subset,third_party/private-join-and-compute,Apache-2.0,third_party/private-join-and-compute/src/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+proc-macro-error-attr2,brave/third_party/rust/proc_macro_error_attr2/v2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/proc-macro-error-attr2-v2/LICENSE-APACHE,6fd0f3522047150ca7c1939f02bc4a15662a4741a89bc03ae784eefa18caa299,ALLOWED
+proc-macro-error2,brave/third_party/rust/proc_macro_error2/v2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/proc-macro-error2-v2/LICENSE-APACHE,4665f973ccb9393807a7fb1264add6b3513d19abc6b357e4cb52c6fe59cc6a3b,ALLOWED
+proc-macro2,third_party/rust/proc_macro2/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/proc-macro2-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+Protocol Buffers,third_party/protobuf,BSD-3-Clause,third_party/protobuf/LICENSE,6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d,ALLOWED
+Protocol Buffers (javascript),third_party/protobuf-javascript,BSD-3-Clause,third_party/protobuf-javascript/LICENSE,103441a2584cb720426c60320bcba53807024aab3080b00e0da841c305757a34,ALLOWED
+protodatastore-cpp,third_party/federated_compute/third_party/protodatastore-cpp,Apache-2.0,third_party/federated_compute/third_party/protodatastore-cpp/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+PSM (Private Set Membership) client side,third_party/private_membership,Apache-2.0,third_party/private_membership/LICENSE,ecf288917b3d93b8485414ae014a0bdfaea0d50a4bd22d0365eb6b5db7a55951,ALLOWED
+pthreadpool,third_party/pthreadpool,BSD-2-Clause,third_party/pthreadpool/src/LICENSE,57814a606b4d0fb087d9a534919084b6c11b58a4174cb5a4aef200187780dc3a,ALLOWED
+Puffin deterministic deflate recompressor,third_party/puffin,BSD-3-Clause,third_party/puffin/LICENSE,a6d3ebd1c2f37d4fd83d0676621f695fc0cc2d8c6e646cdbb831b46e0650c208,ALLOWED
+Puppeteer Core,third_party/devtools-frontend/src/front_end/third_party/puppeteer,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/puppeteer/LICENSE,a27ca07269b3518550b2e83aed13eadd7d14d924b5864e14889b40cf227530ca,ALLOWED
+pxfm,third_party/rust/pxfm/v0_1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/pxfm-v0_1/LICENSE-APACHE.md,90bf2d659c43045111b65c733ab2a6d4cbcb422a098368c8c58a9ba3db4ed0c5,ALLOWED
+qr_code,third_party/rust/qr_code/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/qr_code-v2/LICENSE-APACHE.txt,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+QUICHE,net/third_party/quiche,BSD-3-Clause,net/third_party/quiche/src/LICENSE,845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308,ALLOWED
+quick-xml,brave/third_party/rust/quick_xml/v0_27,MIT,brave/third_party/rust/chromium_crates_io/vendor/quick-xml-v0_27/LICENSE-MIT.md,f0cf9b1c62bbe3bd3a69f5f79c7158f513f612b4940a0a812d1db39d605318bc,ALLOWED
+quote,third_party/rust/quote/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/quote-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+radium,brave/third_party/rust/radium/v0_7,MIT,brave/third_party/rust/chromium_crates_io/vendor/radium-v0_7/LICENSE.txt,13f4cc9fbc8d4a447b28aa84019c10ad4abf4b5f6919db061bf6690ccc23bc02,ALLOWED
+rand_chacha,brave/third_party/rust/rand_chacha/v0_3,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+rapidhash,third_party/rapidhash,BSD-2-Clause,third_party/rapidhash/LICENSE,b8e376aed40d481f1a001c20883918c18dae72ba307c8abe4188189deca52316,ALLOWED
+"re2 - an efficient, principled regular expression library",third_party/re2,BSD-3-Clause,third_party/re2/LICENSE,6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449,ALLOWED
+read-fonts,third_party/rust/read_fonts/v0_46,Apache-2.0,third_party/rust/chromium_crates_io/vendor/read-fonts-v0_46/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+Recurrent neural network for audio noise reduction,third_party/rnnoise,BSD-3-Clause,third_party/rnnoise/COPYING,e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa,ALLOWED
+reddsa,brave/third_party/rust/reddsa/v0_5,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/reddsa-v0_5/LICENSE.Apache-2.0,04cc45eb3e3689bff30987f394d7dcbe14dd34f569be47f4de8e21f876a43074,ALLOWED
+ref-cast,third_party/rust/ref_cast/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/ref-cast-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+ref-cast-impl,third_party/rust/ref_cast_impl/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/ref-cast-impl-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+regex-automata,third_party/rust/regex_automata/v0_4,Apache-2.0,third_party/rust/chromium_crates_io/vendor/regex-automata-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+regex-lite,third_party/rust/regex_lite/v0_1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/regex-lite-v0_1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+regex-syntax,third_party/rust/regex_syntax/v0_8,Apache-2.0,third_party/rust/chromium_crates_io/vendor/regex-syntax-v0_8/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+resb,third_party/rust/resb/v0_1,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/resb-v0_1/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+rustc-hash,brave/third_party/rust/rustc_hash/v2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/rustc-hash-v2/LICENSE-APACHE,95bd3988beee069fa2848f648dab43cc6e0b2add2ad6bcb17360caf749802bcc,ALLOWED
+rustfft,third_party/rust/rustfft/v6,Apache-2.0,third_party/rust/chromium_crates_io/vendor/rustfft-v6/LICENSE-APACHE,2e54cd84a645bea25943c75dd8ae67cb291e66a47a11578333c9b4b3b6b86c85,ALLOWED
+rustversion,third_party/rust/rustversion/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/rustversion-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+ryu,third_party/rust/ryu/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/ryu-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+SafeInt,third_party/safeint,MIT,third_party/safeint/src/LICENSE,a46919cc8f01eb73f6e4b84af0d41b46b2a33b87c74e864279ef585079f82da4,ALLOWED
+schnorrkel,brave/third_party/rust/schnorrkel/v0_11,BSD-3-Clause,brave/third_party/rust/chromium_crates_io/vendor/schnorrkel-v0_11/LICENSE,0dbd33ed5e59b14e45a73183ceafea7fa3785822afe2e1b849bfd328050fbc7e,ALLOWED
+scopeguard,brave/third_party/rust/scopeguard/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/scopeguard-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+scraper,brave/third_party/rust/scraper/v0_24,ISC,brave/third_party/rust/chromium_crates_io/vendor/scraper-v0_24/LICENSE,1f485f0d6125658861351e3d6084ea90fefe78f89450be9915044b7c56d5a75a,ALLOWED
+seahash,brave/third_party/rust/seahash/v4,MIT,brave/third_party/rust/seahash/v4/LICENSE,508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1,ALLOWED
+Search Engines resources,third_party/search_engines_data,BSD-3-Clause,LICENSE,368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b,ALLOWED
+selectors,brave/third_party/rust/selectors/v0_31,MPL-2.0,brave/common/licenses/MPL-2.0,3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+selectors,brave/third_party/rust/selectors/v0_32,MPL-2.0,brave/common/licenses/MPL-2.0,3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+semver,brave/third_party/rust/semver/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/semver-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+Sentencepiece,third_party/sentencepiece,"BSD-3-Clause, Apache-2.0, MIT",third_party/sentencepiece/LICENSE,f97654902d8552aed44d8316054ffeb3aeb1fbc5ca6011a5ec62b63f2226acac,ALLOWED
+serde,third_party/rust/serde/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/serde-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+serde_bytes,brave/third_party/rust/serde_bytes/v0_11,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/serde_bytes-v0_11/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+serde_core,third_party/rust/serde_core/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/serde_core-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+serde_derive,third_party/rust/serde_derive/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/serde_derive-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+serde_json,third_party/rust/serde_json/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/serde_json-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+serde_json_lenient,third_party/rust/serde_json_lenient/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/serde_json_lenient-v0_2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+servo_arc,brave/third_party/rust/servo_arc/v0_4,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+Sframe,third_party/sframe,"BSD-2-Clause, MIT",third_party/sframe/src/LICENSE,55942e3b6ebf4df940d32e2fc8ce7ba59cdd4b32babcf479c1a9b5bb45bbad40,ALLOWED
+sfv,third_party/rust/sfv/v0_15,Apache-2.0,third_party/rust/chromium_crates_io/vendor/sfv-v0_15/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+sha2,brave/third_party/rust/sha2/v0_10,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/sha2-v0_10/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+sha2,brave/third_party/rust/sha2/v0_9,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/sha2-v0_9/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+shardtree,brave/third_party/rust/shardtree/v0_7,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/shardtree-v0_7/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+shared-brotli-patch-decoder,third_party/rust/shared_brotli_patch_decoder/v0_1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/shared-brotli-patch-decoder-v0_1/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+simd-adler32,third_party/rust/simd_adler32/v0_3,MIT,third_party/rust/chromium_crates_io/vendor/simd-adler32-v0_3/LICENSE.md,42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d,ALLOWED
+simdutf unicode transcoder,third_party/simdutf,MIT,third_party/simdutf/LICENSE,fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f,ALLOWED
+Simple Homomorphic Encryption Library with Lattices,third_party/shell-encryption,Apache-2.0,third_party/shell-encryption/src/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+simple-dns,third_party/openscreen/src/third_party/simple_dns,MIT,third_party/openscreen/src/third_party/simple_dns/LICENSE,c6550232507f928b83ef50f4be1e64c434da5ac2f434cdf9a2d89344af33e8fd,ALLOWED
+sinsemilla,brave/third_party/rust/sinsemilla/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/sinsemilla-v0_1/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+siphasher,brave/third_party/rust/siphasher/v0_3,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+siphasher,brave/third_party/rust/siphasher/v1,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+skera,third_party/rust/skera/v0_9,Apache-2.0,third_party/rust/chromium_crates_io/vendor/skera-v0_9/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+skrifa,third_party/rust/skrifa/v0_49,Apache-2.0,third_party/rust/chromium_crates_io/vendor/skrifa-v0_49/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+slab,brave/third_party/rust/slab/v0_4,MIT,brave/third_party/rust/chromium_crates_io/vendor/slab-v0_4/LICENSE,8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18,ALLOWED
+smallvec,brave/third_party/rust/smallvec/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/smallvec-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+smallvec,third_party/rust/smallvec/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/smallvec-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+SMHasher,third_party/smhasher,MIT,third_party/smhasher/LICENSE,3f6f1b520bc53e878ccbb698ad0bacef3752a5f4e4b50a26552bd70f60b40748,ALLOWED
+Snappy: A fast compressor/decompressor,third_party/snappy,BSD-3-Clause,third_party/snappy/src/COPYING,55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6,ALLOWED
+source-map-scopes-codec,third_party/devtools-frontend/src/front_end/third_party/source-map-scopes-codec,BSD-3-Clause,third_party/devtools-frontend/src/front_end/third_party/source-map-scopes-codec/LICENSE,53b4475d1cda8c46465bbaff85432631f0830cc2c0a4b28234b7e4d12d862e7b,ALLOWED
+SPIR-V Headers,third_party/spirv-headers,Apache-2.0,third_party/spirv-headers/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+SPIR-V Tools,third_party/spirv-tools,Apache-2.0,third_party/spirv-tools/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+SPIRV-Headers,third_party/swiftshader/third_party/SPIRV-Headers,"Khronos, MIT, CC-BY-4.0",third_party/swiftshader/third_party/SPIRV-Headers/LICENSE,ea43b1de38a6f90c488800d66dec1ed671e68cda530266bc96951fb5b6307613,ALLOWED
+SPIRV-Tools,third_party/swiftshader/third_party/SPIRV-Tools,Apache-2.0,third_party/swiftshader/third_party/SPIRV-Tools/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+spl sqrt floor,third_party/webrtc/common_audio/third_party/spl_sqrt_floor,SPL-SQRT-FLOOR,third_party/webrtc/common_audio/third_party/spl_sqrt_floor/LICENSE,41d791701e3e1c1073470403de7e342442d1e6a2af72681023b13a2f45f2125c,ALLOWED
+sqlite,third_party/sqlite,blessing,third_party/sqlite/LICENSE,06545a6ec25fbbff6c62f205f94a35be49e38f33bea827a8cfb07d7b82e4b083,ALLOWED
+sta-rs,brave/third_party/rust/sta_rs/v0_3,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/sta-rs-v0_3/LICENSE,1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+stable_deref_trait,brave/third_party/rust/stable_deref_trait/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/stable_deref_trait-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+stable_deref_trait,third_party/rust/stable_deref_trait/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/stable_deref_trait-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+star-constellation,brave/third_party/rust/star_constellation/v0_2,MPL-2.0,brave/third_party/rust/chromium_crates_io/vendor/star-constellation-v0_2/LICENSE,4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+star-sharks,brave/third_party/rust/star_sharks/v0_6,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/star-sharks-v0_6/LICENSE-APACHE,820677332f335a1fbda12a4de1f938425aca9fc5f40d2dd40fd3a46fe7e24dbc,ALLOWED
+static_assertions,third_party/rust/static_assertions/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/static_assertions-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+strck,third_party/rust/strck/v1,MIT,third_party/rust/chromium_crates_io/vendor/strck-v1/LICENSE,7e24648e3d082d4f8026cdedb21d084d91ef13223bff6b76cb8bf19a744b7d28,ALLOWED
+strength_reduce,third_party/rust/strength_reduce/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/strength_reduce-v0_2/LICENSE-APACHE,2e54cd84a645bea25943c75dd8ae67cb291e66a47a11578333c9b4b3b6b86c85,ALLOWED
+string_cache,brave/third_party/rust/string_cache/v0_8,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/string_cache-v0_8/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+string_cache_codegen,brave/third_party/rust/string_cache_codegen/v0_5,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/string_cache_codegen-v0_5/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+strobe-rs,brave/third_party/rust/strobe_rs/v0_10,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/strobe-rs-v0_10/LICENSE-APACHE,2b95a15b53061b79b5d39f9898be85a323f54fd4c40fd68199d1cdabce067a9a,ALLOWED
+strum,third_party/rust/strum/v0_28,MIT,third_party/rust/chromium_crates_io/vendor/strum-v0_28/LICENSE,8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42,ALLOWED
+strum_macros,third_party/rust/strum_macros/v0_28,MIT,third_party/rust/chromium_crates_io/vendor/strum_macros-v0_28/LICENSE,8bce3b45e49ecd1461f223b46de133d8f62cd39f745cfdaf81bee554b908bd42,ALLOWED
+subtle,brave/third_party/rust/subtle/v2,BSD-3-Clause,brave/third_party/rust/chromium_crates_io/vendor/subtle-v2/LICENSE,d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b,ALLOWED
+subtle,third_party/rust/subtle/v2,BSD-3-Clause,third_party/rust/chromium_crates_io/vendor/subtle-v2/LICENSE,d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b,ALLOWED
+SwiftShader,third_party/swiftshader,Apache-2.0,third_party/swiftshader/LICENSE.txt,3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5,ALLOWED
+symphonia,third_party/rust/symphonia/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-bundle-flac,third_party/rust/symphonia_bundle_flac/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-bundle-flac-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-bundle-mp3,third_party/rust/symphonia_bundle_mp3/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-bundle-mp3-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-codec-pcm,third_party/rust/symphonia_codec_pcm/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-codec-pcm-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-codec-vorbis,third_party/rust/symphonia_codec_vorbis/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-codec-vorbis-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-common,third_party/rust/symphonia_common/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-common-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-core,third_party/rust/symphonia_core/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-core-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-format-isomp4,third_party/rust/symphonia_format_isomp4/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-format-isomp4-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-format-mkv,third_party/rust/symphonia_format_mkv/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-format-mkv-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-format-ogg,third_party/rust/symphonia_format_ogg/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-format-ogg-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-format-riff,third_party/rust/symphonia_format_riff/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-format-riff-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+symphonia-metadata,third_party/rust/symphonia_metadata/v0_6,MPL-2.0,third_party/rust/chromium_crates_io/vendor/symphonia-metadata-v0_6/LICENSE,c76f740d1521b9bed9ca7a04ad526c310493c62621b1341d623b431736533b30,ALLOWED
+syn,third_party/rust/syn/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/syn-v2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+syn,third_party/rust/syn/v3,Apache-2.0,third_party/rust/chromium_crates_io/vendor/syn-v3/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+synstructure,third_party/rust/synstructure/v0_14,MIT,third_party/rust/chromium_crates_io/vendor/synstructure-v0_14/LICENSE,219920e865eee70b7dcfc948a86b099e7f4fe2de01bcca2ca9a20c0a033f2b59,ALLOWED
+tap,brave/third_party/rust/tap/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/tap-v1/LICENSE.txt,8b4e95f5cf0dc40269c99f7b787203ffe04ded245ca2427422c196efa2b2f42a,ALLOWED
+temporal_capi,third_party/rust/temporal_capi/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/temporal_capi-v0_2/LICENSE-Apache,4e6bdc19db64d455dbddc0ee2f53ecba556f0226d4558954b5f02673c7358e59,ALLOWED
+temporal_rs,third_party/rust/temporal_rs/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/temporal_rs-v0_2/LICENSE-Apache,4e6bdc19db64d455dbddc0ee2f53ecba556f0226d4558954b5f02673c7358e59,ALLOWED
+tendril,brave/third_party/rust/tendril/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/tendril-v0_4/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+TensorFlow Lite,third_party/tflite,Apache-2.0,third_party/tflite/LICENSE,bccef418d4c4ca9ded5818eabce995b99c1e4e062293f6291ee81ef41e963837,ALLOWED
+TensorFlow Lite Support,third_party/tflite_support,Apache-2.0,third_party/tflite_support/LICENSE,eb890dd89ccc8e997457fd06eb4f0af409d6ce38765f2b0b51effc585e9c4690,ALLOWED
+TensorFlow Models,third_party/tensorflow_models,Apache-2.0,third_party/tensorflow_models/src/LICENSE,5b17814bf0de8cf65069bc6d7cc38cff19fcaa864d243423ad3ef3db01b52385,ALLOWED
+TensorFlow Text,third_party/tensorflow-text,Apache-2.0,third_party/tensorflow-text/LICENSE,9dc6ae3884ee868d517aa040c43b68cf08a9481cb8540a672b4703dccd592747,ALLOWED
+tensorflow-federated,third_party/federated_compute/third_party/tensorflow-federated,Apache-2.0,third_party/federated_compute/third_party/tensorflow-federated/src/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+termcolor,third_party/rust/termcolor/v1,MIT,third_party/rust/chromium_crates_io/vendor/termcolor-v1/LICENSE-MIT,0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f,ALLOWED
+The Diff Match and Patch libraries offer robust algorithms to perform the operations required for synchronizing plain text.,third_party/devtools-frontend/src/front_end/third_party/diff,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/diff/LICENSE,58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd,ALLOWED
+"The ITU G.722 codec, encode and decode part.",third_party/webrtc/modules/third_party/g722,LicenseRef-Public-Domain-SpanDSP,third_party/webrtc/modules/third_party/g722/LICENSE,61862327fd00d6a4deb2c1276577782c2500f4fe103e072018fc369d8e37e876,ALLOWED
+The ruy matrix multiplication library,third_party/ruy,Apache-2.0,third_party/ruy/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+third-party-web,third_party/devtools-frontend/src/front_end/third_party/third-party-web,MIT,third_party/devtools-frontend/src/front_end/third_party/third-party-web/LICENSE,e1f2a92813d0a7160c8bb0e27da66ec2f6599f2832ae5b4d9f95c108e60af5e6,ALLOWED
+thiserror,brave/third_party/rust/thiserror/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/thiserror-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+thiserror,brave/third_party/rust/thiserror/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/thiserror-v2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+thiserror,third_party/rust/thiserror/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/thiserror-v2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+thiserror-impl,brave/third_party/rust/thiserror_impl/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/thiserror-impl-v1/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+thiserror-impl,third_party/rust/thiserror_impl/v2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/thiserror-impl-v2/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+timezone_provider,third_party/rust/timezone_provider/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/timezone_provider-v0_2/LICENSE-Apache,4e6bdc19db64d455dbddc0ee2f53ecba556f0226d4558954b5f02673c7358e59,ALLOWED
+tinystr,third_party/rust/tinystr/v0_8,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/tinystr-v0_8/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+toktrie,third_party/rust/toktrie/v1,MIT,third_party/rust/chromium_crates_io/vendor/toktrie-v1/LICENSE,c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383,ALLOWED
+tracing,brave/third_party/rust/tracing/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/tracing-v0_1/LICENSE,898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1,ALLOWED
+tracing-attributes,brave/third_party/rust/tracing_attributes/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/tracing-attributes-v0_1/LICENSE,898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1,ALLOWED
+tracing-core,brave/third_party/rust/tracing_core/v0_1,MIT,brave/third_party/rust/chromium_crates_io/vendor/tracing-core-v0_1/LICENSE,898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1,ALLOWED
+tracing-log,brave/third_party/rust/tracing_log/v0_2,MIT,brave/third_party/rust/chromium_crates_io/vendor/tracing-log-v0_2/LICENSE,898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1,ALLOWED
+transpose,third_party/rust/transpose/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/transpose-v0_2/LICENSE-APACHE,8797ef61538ec5ee9222ebef7ca4e0f3ec5761b145ca9943d358c450efb644dd,ALLOWED
+typed-path,third_party/rust/typed_path/v0_12,Apache-2.0,third_party/rust/chromium_crates_io/vendor/typed-path-v0_12/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+typenum,brave/third_party/rust/typenum/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/typenum-v1/LICENSE-APACHE,516b24e051bf5630880ebbd55c40a25ce9552ebaf8970a53e8976eb70e522406,ALLOWED
+uint,brave/third_party/rust/uint/v0_9,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+unicode-ident,third_party/rust/unicode_ident/v1,"Apache-2.0, Unicode-3.0",third_party/rust/chromium_crates_io/vendor/unicode-ident-v1/LICENSE-APACHE | third_party/rust/chromium_crates_io/vendor/unicode-ident-v1/LICENSE-UNICODE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1,ALLOWED
+unicode-width,brave/third_party/rust/unicode_width/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/unicode-width-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+unicode-width,third_party/rust/unicode_width/v0_2,Apache-2.0,third_party/rust/chromium_crates_io/vendor/unicode-width-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+unicode-xid,brave/third_party/rust/unicode_xid/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/unicode-xid-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+universal-hash,brave/third_party/rust/universal_hash/v0_5,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/universal-hash-v0_5/LICENSE-APACHE,a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5,ALLOWED
+UnRAR source for decompressing .RAR and other files.,third_party/unrar,UnRAR,third_party/unrar/src/license.txt,6ecc1687808b7d66b24f874755abfed7464d9751ed0001cd4e8e5d9bf397ff8a,"APPROVED[(UnRAR, b/515618106)]"
+unsigned-varint,brave/third_party/rust/unsigned_varint/v0_8,MIT,brave/third_party/rust/chromium_crates_io/vendor/unsigned-varint-v0_8/LICENSE,ec353d4fecf7963b4c054384557e5dbc3c7a717997eb4a3815b315721a6aa75a,ALLOWED
+URI Template Parser,net/third_party/uri_template,Apache-2.0,net/third_party/uri_template/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+url,brave/third_party/rust/url/v2,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+URL Pattern Library,third_party/liburlpattern,MIT,third_party/liburlpattern/LICENSE,6d7cc46ab05b4712dd73ea17df4bb808cd104836706dbe10bd007a556ce66130,ALLOWED
+urlencoding,brave/third_party/rust/urlencoding/v1,MIT,brave/third_party/rust/chromium_crates_io/vendor/urlencoding-v1/LICENSE,5fe71cd9f72a6009711249fff7cb5d4d075cf9288a5eb52e125d5f8ad9ed8ce7,ALLOWED
+utf-8,brave/third_party/rust/utf_8/v0_7,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/utf-8-v0_7/LICENSE-APACHE,62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a,ALLOWED
+utf16_iter,third_party/rust/utf16_iter/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/utf16_iter-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+utf8_iter,third_party/rust/utf8_iter/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/utf8_iter-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+uuid,brave/third_party/rust/uuid/v1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/uuid-v1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+V8 fork of fdlibm,third_party/fdlibm,SunPro,third_party/fdlibm/LICENSE,e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10,ALLOWED
+version_check,brave/third_party/rust/version_check/v0_9,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/version_check-v0_9/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+visibility,brave/third_party/rust/visibility/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/visibility-v0_1/LICENSE-APACHE,50d26cd90660ea5dfca5db399824028bca4eda4ee5be5d50a1b0be573936cabe,ALLOWED
+Volk Meta loader for Vulkan API,third_party/angle/src/third_party/volk,MIT,third_party/angle/src/third_party/volk/src/LICENSE.md,04a0693a84f19e53d281ca98bbb0c86ca77251ab13769c6168e6684feb9a1436,ALLOWED
+Vulkan API headers,third_party/vulkan-headers,Apache-2.0,third_party/vulkan-headers/LICENSE.txt,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+Vulkan Loader Components,third_party/vulkan-loader,Apache-2.0,third_party/vulkan-loader/src/LICENSE.txt,43c0a37e6a0fa7ff3c843b3ec5a4fac84b712558ddac103fbd4c1649662a9ece,ALLOWED
+VulkanMemoryAllocator,third_party/vulkan_memory_allocator,MIT,third_party/vulkan_memory_allocator/LICENSE.txt,cdb520614db3ec62e667ece01e64e6afa21948fa51e85e748b1494597a7be907,ALLOWED
+Wasmparser,third_party/devtools-frontend/src/front_end/third_party/wasmparser,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/wasmparser/package/LICENSE,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+Web Vitals,third_party/devtools-frontend/src/front_end/third_party/web-vitals,Apache-2.0,third_party/devtools-frontend/src/front_end/third_party/web-vitals/package/LICENSE,bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff,ALLOWED
+web_atoms,brave/third_party/rust/web_atoms/v0_1,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/web_atoms-v0_1/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+WebKit,third_party/blink,"BSD-2-Clause, BSD-3-Clause, LGPL-2.0, LGPL-2.1",third_party/blink/LICENSE_FOR_ABOUT_CREDITS,a661d10f8f194b1963a75bb4d308f17b078cc064624313a556902d89705f6876,ALLOWED
+WebM container parser and writer.,third_party/libwebm,"WebM-Project-Patent, BSD-3-Clause",third_party/libwebm/source/LICENSE.TXT | third_party/libwebm/source/PATENTS.TXT,5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf | cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c,ALLOWED
+WebP image encoder/decoder,third_party/libwebp,"BSD-3-Clause, WebM-Project-Patent",third_party/libwebp/src/COPYING | third_party/libwebp/src/PATENTS,5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf | cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c,ALLOWED
+WebRTC,third_party/webrtc,BSD-3-Clause,third_party/webrtc/LICENSE,ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482,ALLOWED
+woff2,third_party/woff2,MIT,third_party/woff2/LICENSE,d42a3e363d99da22b860ab760faa37dfa9781d74c9f3ed634d05109081616513,ALLOWED
+write-fonts,third_party/rust/write_fonts/v0_55,Apache-2.0,third_party/rust/chromium_crates_io/vendor/write-fonts-v0_55/LICENSE-APACHE,eba684204073ed715c4abb48129acdfd2bff8ae48339e6a7da3b341d3027b7f0,ALLOWED
+write16,third_party/rust/write16/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/write16-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+writeable,third_party/rust/writeable/v0_6,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/writeable-v0_6/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+Wuffs (Wrangling Untrusted File Formats Safely),third_party/wuffs,"MIT, Apache-2.0",third_party/wuffs/src/LICENSE,f8ac2c75e7f629a87565c80d61ff9fe5aa15cdea0bda997d52a4dc13fdbd19cb,ALLOWED
+wyz,brave/third_party/rust/wyz/v0_5,MIT,brave/third_party/rust/chromium_crates_io/vendor/wyz-v0_5/LICENSE.txt,411781fd38700f2357a14126d0ab048164ab881f1dcb335c1bb932e232c9a2f5,ALLOWED
+xml,third_party/rust/xml/v1,MIT,third_party/rust/chromium_crates_io/vendor/xml-v1/LICENSE,0dc18d924dc0a5f41172a393012843a5eaaef338e795b3645da9cc3b6068220b,ALLOWED
+XNNPACK,third_party/xnnpack,BSD-3-Clause,third_party/xnnpack/src/LICENSE,63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada,ALLOWED
+yoke,third_party/rust/yoke/v0_8,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/yoke-v0_8/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+yoke-derive,third_party/rust/yoke_derive/v0_8,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/yoke-derive-v0_8/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+zcash_note_encryption,brave/third_party/rust/zcash_note_encryption/v0_4,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/zcash_note_encryption-v0_4/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+zcash_spec,brave/third_party/rust/zcash_spec/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/zcash_spec-v0_2/LICENSE-APACHE,3708458dee7f359ac6c9c5558023ed481be87e5372c43ebd7f2ca7ad23c12026,ALLOWED
+zerocopy,brave/third_party/rust/zerocopy/v0_8,Apache-2.0,brave/common/licenses/Apache-2.0,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+zerofrom,third_party/rust/zerofrom/v0_1,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/zerofrom-v0_1/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+zerofrom-derive,third_party/rust/zerofrom_derive/v0_1,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/zerofrom-derive-v0_1/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+zeroize,brave/third_party/rust/zeroize/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/zeroize-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+zeroize,third_party/rust/zeroize/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/zeroize-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+zeroize_derive,third_party/rust/zeroize_derive/v1,Apache-2.0,third_party/rust/chromium_crates_io/vendor/zeroize_derive-v1/LICENSE-APACHE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+zerotrie,third_party/rust/zerotrie/v0_2,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/zerotrie-v0_2/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+zerovec,third_party/rust/zerovec/v0_11,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/zerovec-v0_11/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+zerovec-derive,third_party/rust/zerovec_derive/v0_11,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/zerovec-derive-v0_11/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+zip,third_party/rust/zip/v8,MIT,third_party/rust/chromium_crates_io/vendor/zip-v8/LICENSE,58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79,ALLOWED
+zip32,brave/third_party/rust/zip32/v0_2,Apache-2.0,brave/third_party/rust/chromium_crates_io/vendor/zip32-v0_2/LICENSE-APACHE,a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2,ALLOWED
+zlib,third_party/zlib,Zlib,third_party/zlib/LICENSE,e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2,ALLOWED
+zmij,third_party/rust/zmij/v1,MIT,third_party/rust/chromium_crates_io/vendor/zmij-v1/LICENSE-MIT,23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3,ALLOWED
+zoneinfo64,third_party/rust/zoneinfo64/v0_3,Unicode-3.0,third_party/rust/chromium_crates_io/vendor/zoneinfo64-v0_3/LICENSE,f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2,ALLOWED
+Zstandard,third_party/zstd,BSD-3-Clause,third_party/zstd/src/LICENSE,7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8,ALLOWED
+zune-core,third_party/rust/zune_core/v0_5,Apache-2.0,third_party/rust/chromium_crates_io/vendor/zune-core-v0_5/LICENSE-APACHE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+zune-jpeg,third_party/rust/zune_jpeg/v0_5,Apache-2.0,third_party/rust/chromium_crates_io/vendor/zune-jpeg-v0_5/LICENSE-APACHE,c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4,ALLOWED
+@brave/brave-ui,brave/third_party/npm_@brave_brave-ui,MPL-2.0,brave/node_modules/@brave/brave-ui/LICENSE.md,1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+@brave/nala,brave/third_party/npm_@brave_nala,MPL-2.0,brave/node_modules/@brave/nala/LICENSE.md,2a6b7b72df5cdd281e0a282d17947ec82fb01c7eca991f2f334f507407f67e65,RECIPROCAL_NOT_ALLOWED[MPL-2.0]
+wallet-standard-brave,brave/third_party/npm_@brave_wallet-standard-brave,Apache-2.0,brave/node_modules/@brave/wallet-standard-brave/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30,ALLOWED
+@dnd-kit/core,brave/third_party/npm_@dnd-kit_core,MIT,brave/node_modules/@dnd-kit/core/LICENSE,537607e3f1533ad2c5b12978967f5ab27f34ffb7e626e321017a7ccca6cc24ff,ALLOWED
+@dnd-kit/sortable,brave/third_party/npm_@dnd-kit_sortable,MIT,brave/node_modules/@dnd-kit/sortable/LICENSE,537607e3f1533ad2c5b12978967f5ab27f34ffb7e626e321017a7ccca6cc24ff,ALLOWED
+@emotion/is-prop-valid,brave/third_party/npm_@emotion_is-prop-valid,MIT,brave/node_modules/@emotion/is-prop-valid/LICENSE,6e8d23763cf7cb707ad8f6677aa502ebeca1dda447e6d6e57f6549c1625b9c4a,ALLOWED
+@glif/filecoin-wallet-provider,brave/third_party/npm_@glif_filecoin-wallet-provider,Apache-2.0,brave/third_party/npm_@glif_filecoin-wallet-provider/LICENSE,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+hw-app-btc,brave/third_party/npm_@ledgerhq_hw-app-btc,Apache-2.0,brave/third_party/npm_@ledgerhq_hw-app-btc/LICENSE,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+hw-app-eth,brave/third_party/npm_@ledgerhq_hw-app-eth,Apache-2.0,brave/third_party/npm_@ledgerhq_hw-app-eth/LICENSE,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+hw-app-solana,brave/third_party/npm_@ledgerhq_hw-app-solana,Apache-2.0,brave/third_party/npm_@ledgerhq_hw-app-solana/LICENSE,c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08,ALLOWED
+hw-transport-webhid,brave/third_party/npm_@ledgerhq_hw-transport-webhid,Apache-2.0,brave/third_party/npm_@ledgerhq_hw-transport-webhid/LICENSE,5981185e2fa4f1f8103533356dfd32ca2c668f300e223e72dc808278b5deb41d,ALLOWED
+@mozilla/readability,brave/third_party/npm_@mozilla_readability,Apache-2.0,brave/node_modules/@mozilla/readability/LICENSE.md,a5b1e8181751ce05b85b7bfaa832b785e87086250a5148e679d17ca9bdcfa958,ALLOWED
+polkadot_types,brave/third_party/npm_@polkadot_types,Apache-2.0,brave/third_party/npm_@polkadot_types/LICENSE,b079a8b0300467fd8eb24d145fc5984be7a7954d7fc5120670f7d06d9500d7fa,ALLOWED
+@redux/toolkit,brave/third_party/npm_@reduxjs_toolkit,MIT,brave/node_modules/@reduxjs/toolkit/LICENSE,661ea76e75dd1bbaa23d0166de7acc15f4a58011adb2d57acc42116b5fe8a4a1,ALLOWED
+Solana JavaScript API,brave/third_party/npm_@solana_web3.js,MIT,brave/node_modules/@solana/web3.js/LICENSE,c181f3e6911f515d2b5d18513f8e24fba252c36856978fa80b01249fa813453f,ALLOWED
+Tanstack Query,brave/third_party/npm_@tanstack_react-query,MIT,brave/node_modules/@tanstack/react-query/LICENSE,a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7,ALLOWED
+trezor_connect-web,brave/third_party/npm_@trezor_connect,LicenseRef-T-RSL,brave/third_party/npm_@trezor_connect/LICENSE,1f4b140280fdfc9abeaf902a9af98500c4e8becb9e74cfc875094904c7332efc,UNKNOWN[T-RSL]
+trezor_connect-web,brave/third_party/npm_@trezor_connect-web,LicenseRef-T-RSL,brave/third_party/npm_@trezor_connect-web/LICENSE,1f4b140280fdfc9abeaf902a9af98500c4e8becb9e74cfc875094904c7332efc,UNKNOWN[T-RSL]
+array-move,brave/third_party/npm_array-move,MIT,brave/node_modules/array-move/license,5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3,ALLOWED
+async,brave/third_party/npm_async,MIT,brave/node_modules/async/LICENSE,d9fed24f132985934fca621c4dc1dfb53e03377a24d0568d424383d7eaa9c0ac,ALLOWED
+bignumber.js,brave/third_party/npm_bignumber.js,MIT,brave/node_modules/bignumber.js/LICENCE.md,0c3271e4e9715acbff8c55dea639d75d8de2a3aaad9d6e424ed64561e43d6a75,ALLOWED
+browser-assert,brave/third_party/npm_browser-assert,MIT,brave/node_modules/browser-assert/LICENSE,69861e91ccd3b3ed6410c971e2f94cfc1e7e618fba81723399b64f9e136e6de8,ALLOWED
+core-js,brave/third_party/npm_core-js,MIT,brave/node_modules/core-js/LICENSE,66c014a988c01fdfd53ea344563c0aca795b321c66fe619a0cf40049fe0912de,ALLOWED
+darkreader,brave/third_party/npm_darkreader,MIT,brave/third_party/npm_darkreader/LICENSE,d19da8eae23234c9b581dfbe8f47852f3bbc9aa81795868f210a48c86e572bdd,ALLOWED
+date-fns,brave/third_party/npm_date-fns,MIT,brave/node_modules/date-fns/LICENSE.md,8d3951c38967b964b1fe259bfd200c2647cc04c858b55a4414e3122a60f1ef4b,ALLOWED
+decode-named-character-reference,brave/third_party/npm_decode-named-character-reference,MIT,brave/node_modules/decode-named-character-reference/license,dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb,ALLOWED
+events,brave/third_party/npm_events,MIT,brave/node_modules/events/LICENSE,631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599,ALLOWED
+history,brave/third_party/npm_history,MIT,brave/node_modules/history/LICENSE,079b9fe13858745a8faeaf305231a339b63ba13f36b65e6e9eca94d89196c456,ALLOWED
+JSZip,brave/third_party/npm_jszip,MIT OR GPL-3.0,brave/node_modules/jszip/LICENSE.markdown,566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4,UNKNOWN[MIT OR GPL-3.0]
+KaTeX,brave/third_party/npm_katex,MIT,brave/node_modules/katex/LICENSE,766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3,ALLOWED
+onnxruntime-web,brave/third_party/npm_onnxruntime-web,MIT,brave/third_party/npm_onnxruntime-web/LICENSE,2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c,ALLOWED
+prettier-bytes,brave/third_party/npm_prettier-bytes,ISC,brave/node_modules/prettier-bytes/LICENSE,6dddf74335d44660f817a3be22036117d28e35a4185b8718746e3ec81fae6b3a,ALLOWED
+qr-image,brave/third_party/npm_qr-image,MIT,brave/node_modules/qr-image/LICENSE,bfd1564fa6a34c75d41357f3e3d59a97a54aebecae1f32995b8f45c842b8ca70,ALLOWED
+react-json-view-lite,brave/third_party/npm_react-json-view-lite,MIT,brave/third_party/npm_react-json-view-lite/LICENSE,31989113cda0b9dca77ea69c43e0a9f7bbbf4e97cd4a42f6d054badcfbf635fe,ALLOWED
+react-markdown,brave/third_party/npm_react-markdown,MIT,brave/node_modules/react-markdown/license,b1683f31ae8586b92eb7e866ef545adc3098e697f65a4d3e2b1df2babcfa134b,ALLOWED
+React Router,brave/third_party/npm_react-router,MIT,brave/third_party/npm_react-router/LICENSE,e3741ee0b09d74f6f7c1e982d8bb8067157660d7bc527588b93093dc41777640,ALLOWED
+React Router DOM,brave/third_party/npm_react-router-dom,MIT,brave/third_party/npm_react-router-dom/LICENSE,e3741ee0b09d74f6f7c1e982d8bb8067157660d7bc527588b93093dc41777640,ALLOWED
+react-syntax-highlighter,brave/third_party/npm_react-syntax-highlighter,MIT,brave/node_modules/react-syntax-highlighter/LICENSE,a74e9029bdf2e92141bc711a6b17fa77b90c10eeec51193c83279cc69848f5bf,ALLOWED
+react-virtualized-auto-sizer,brave/third_party/npm_react-virtualized-auto-sizer,MIT,brave/third_party/npm_react-virtualized-auto-sizer/LICENSE,4ecb2bb75ce5eb4d5b4ba2aab1001c29cbb7559a98300113b844da5d0fc0e33d,ALLOWED
+react-window,brave/third_party/npm_react-window,MIT,brave/node_modules/react-window/LICENSE.md,a8f1e0280bf14adcf5d017547db85eb5c3bac0feb1690ca98650874002eaa8ea,ALLOWED
+redux-act,brave/third_party/npm_redux-act,Apache-2.0,brave/node_modules/redux-act/LICENSE,0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594,ALLOWED
+Logger for Redux,brave/third_party/npm_redux-logger,MIT,brave/node_modules/redux-logger/LICENSE,5dbc96bc30fa1935d2de2a9d900eed0c68de43ffd612e8c1ce7f7c1ef6a42f20,ALLOWED
+Redux Thunk,brave/third_party/npm_redux-thunk,MIT,brave/node_modules/redux-thunk/LICENSE.md,635da794c92d278f8355428be0f9922d643f556d4f75f33fe4aca6b98d27affe,ALLOWED
+remark-directive,brave/third_party/npm_remark-directive,MIT,brave/node_modules/remark-directive/license,dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb,ALLOWED
+remark-gfm,brave/third_party/npm_remark-gfm,MIT,brave/node_modules/remark-gfm/license,dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb,ALLOWED
+remark-math,brave/third_party/npm_remark-math,MIT,brave/third_party/npm_remark-math/LICENSE,b4c9077a6fe03b40387623026f4de8c05ad819f1f86e7e0ad3230976bbf3fd90,ALLOWED
+remark-parse,brave/third_party/npm_remark-parse,MIT,brave/node_modules/remark-parse/license,413654b0a78b98661dce96d2aff2e4d075603d220b8483e28b1aa010ccc138b4,ALLOWED
+throttleit,brave/third_party/npm_throttleit,MIT,brave/third_party/npm_throttleit/LICENSE,0dab9b54ce589a036bc417998eedea17f0b659ccfabdbd469dc36b6309dd704d,ALLOWED
+unified,brave/third_party/npm_unified,MIT,brave/node_modules/unified/LICENSE,05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d,ALLOWED
+unist-util-visit,brave/third_party/npm_unist-util-visit,MIT,brave/node_modules/unist-util-visit/LICENSE,63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf,ALLOWED
+WebExt Redux,brave/third_party/npm_webext-redux,MIT,brave/node_modules/webext-redux/LICENSE,813a05d0ab8f39bfcceb83de152b69ef1f68cf0735015151a727a0bfa7d181f8,ALLOWED
+bs58,brave/third_party/npm_bs58,,,,REVIEW_MISSING_METADATA_OR_FILE

@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; font: 1.125rem/1.55 system-ui, sans-serif; }
+main { margin: 10vh auto; padding: 0 1.5rem; max-width: 36rem; }
+button { font: inherit; padding: .3rem .75rem; }
+output { margin-inline-start: .75rem; font-variant-numeric: tabular-nums; }

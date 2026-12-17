@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Aegis baseline test</title>
+<link rel="stylesheet" href="smoke.css">
+<script defer src="smoke.js"></script>
+<main>
+  <h1>Browser baseline</h1>
+  <p id="runtime">Waiting for JavaScript</p>
+  <p><button type="button" id="count">Count clicks</button> <output for="count">0</output></p>
+  <p><a href="#second">Add a history entry</a></p>
+  <p id="second" aria-live="polite">History entry 1</p>
+  <p><a href="index.html#second" target="_blank" rel="noopener">Open entry 2 in a new tab</a></p>
+  <p><a href="baseline.txt" download="aegis-baseline.txt">Download a text sample</a></p>
+</main>
+</html>

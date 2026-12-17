@@ -1,0 +1,11 @@
+# Upstream checkout, build output and local tooling
+/src/
+/dist/
+/.local/
+/_bad_scm/
+/.cipd/
+/.gclient*
+/.gcs_entries
+/.brave_latest_successful_sync.json
+lab/aegis_site_rules/target/
+.DS_Store

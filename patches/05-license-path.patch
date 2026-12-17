@@ -1,0 +1,12 @@
+diff --git a/script/brave_license_helper.py b/script/brave_license_helper.py
+index f082f6447..c023e191c 100644
+--- a/script/brave_license_helper.py
++++ b/script/brave_license_helper.py
+@@ -265,6 +265,7 @@ def AddBraveCredits(
+             ): {
+                 "Name": "futures-retry",
+                 "URL": "https://crates.io/crates/futures-retry",
++                "License File": ["crate/LICENSE-APACHE"],
+                 "License": "Apache-2.0",
+             },
+             os.path.join('brave', 'vendor', 'brave-extension'): {

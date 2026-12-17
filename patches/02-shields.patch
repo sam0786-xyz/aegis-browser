@@ -1,0 +1,415 @@
+diff --git a/app/brave_settings_strings.grdp b/app/brave_settings_strings.grdp
+index 97559d3ba..8e298ac6e 100644
+--- a/app/brave_settings_strings.grdp
++++ b/app/brave_settings_strings.grdp
+@@ -430,6 +430,39 @@
+   <message name="IDS_SETTINGS_SITE_SETTINGS_SHIELDS_DOWN" desc="Label for shields status down site settings.">
+     Shields Down
+   </message>
++  <message name="IDS_SETTINGS_AEGIS_TITLE" desc="Title of the local hostname checker in Shields settings">
++    Site Rules
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_DEMO" desc="Scope label on the Site Rules panel">
++    Demo rules only
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_INTRO" desc="Explanation above the Site Rules URL field">
++    Check a hostname against two local rules without opening the URL.
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_URL" desc="Accessible label for the address checked by Site Rules">
++    HTTP or HTTPS URL
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_CHECK" desc="Button that evaluates the entered URL against local demo rules">
++    Check locally
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_CLEAR" desc="Button to erase the Site Rules input and result">
++    Clear
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_INVALID" desc="Error when Site Rules cannot parse the submitted address">
++    Enter an HTTP or HTTPS URL with a supported hostname.
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_REVIEW" desc="Local review result in Site Rules. R1 is a fixed rule ID.">
++    Matched local review rule R1.
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_EXCEPTION" desc="Local exception result in Site Rules. E1 is a fixed rule ID.">
++    Matched local exception E1.
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_NO_MATCH" desc="Site Rules result when no demo rule matches the hostname">
++    No local rule matched. This does not establish site safety.
++  </message>
++  <message name="IDS_SETTINGS_AEGIS_UNAVAILABLE" desc="Site Rules error when local checking is unavailable">
++    Local rules could not be checked.
++  </message>
+   <message name="IDS_SETTINGS_BRAVE_SHIELDS_TITLE" desc="The title for Brave shields section in settings">
+     Shields
+   </message>
+diff --git a/browser/resources/settings/default_brave_shields_page/default_brave_shields_browser_proxy.ts b/browser/resources/settings/default_brave_shields_page/default_brave_shields_browser_proxy.ts
+index 22ef85e20..c8974ef56 100644
+--- a/browser/resources/settings/default_brave_shields_page/default_brave_shields_browser_proxy.ts
++++ b/browser/resources/settings/default_brave_shields_page/default_brave_shields_browser_proxy.ts
+@@ -11,6 +11,7 @@ export type ContactInfo = {
+ }
+ 
+ export interface DefaultBraveShieldsBrowserProxy {
++  checkSiteRules: (url: string) => Promise<{host: string, status: string}>
+   isAdControlEnabled: () => Promise<boolean>
+   setAdControlType: (value: boolean) => void
+ 
+@@ -46,6 +47,10 @@ export interface DefaultBraveShieldsBrowserProxy {
+ 
+ export class DefaultBraveShieldsBrowserProxyImpl
+ implements DefaultBraveShieldsBrowserProxy {
++  checkSiteRules (url: string): Promise<{host: string, status: string}> {
++    return sendWithPromise('aegisCheckSiteRules', url)
++  }
++
+   isAdControlEnabled () {
+     return sendWithPromise<boolean>('isAdControlEnabled')
+   }
+diff --git a/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.html b/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.html
+index 4a26c1910..46b07c9b3 100644
+--- a/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.html
++++ b/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.html
+@@ -39,12 +39,96 @@
+     background-color: var(--leo-color-container-disabled);
+     pointer-events: none;
+   }
++  #aegisPanel {
++    box-sizing: border-box;
++    max-width: calc(100vw - 24px);
++    color: var(--leo-color-text-primary);
++    padding: 20px 24px;
++    border-bottom: 1px solid var(--leo-color-divider-subtle);
++  }
++  #aegisPanel h2 {
++    margin: 0;
++    font: var(--leo-font-heading-h4);
++    display: flex;
++    align-items: center;
++    flex-wrap: wrap;
++    gap: 10px;
++  }
++  #aegisPanel small {
++    font: var(--leo-font-small-regular);
++    color: var(--leo-color-text-secondary);
++  }
++  #aegisPanel p { margin: 6px 0 16px; color: var(--leo-color-text-secondary); }
++  #aegisPanel label { display: block; margin-bottom: 6px; font-weight: 500; }
++  .aegis-controls { display: flex; flex-wrap: wrap; gap: 8px; }
++  #aegisUrl {
++    box-sizing: border-box;
++    flex: 1 1 210px;
++    width: 100%;
++    min-width: 0;
++    border-radius: 8px;
++    border: 1px solid var(--leo-color-divider-interactive);
++    color: inherit;
++    background: var(--leo-color-container-background);
++    font: inherit;
++    padding: 10px 12px;
++  }
++  #aegisPanel button {
++    cursor: pointer;
++    padding: 10px 16px;
++    border-radius: 20px;
++    border: 1px solid var(--leo-color-divider-interactive);
++    background: transparent;
++    color: var(--leo-color-text-interactive);
++    font: inherit;
++    font-weight: 600;
++  }
++  #aegisPanel #aegisCheck {
++    border-color: transparent;
++    background: var(--leo-color-button-background);
++    color: var(--leo-color-schemes-on-primary);
++  }
++  @media (max-width: 560px) {
++    #aegisUrl { flex-basis: 100%; }
++  }
++  #aegisPanel button:hover { text-decoration: underline; }
++  #aegisPanel :focus-visible { outline: 2px solid var(--leo-color-icon-interactive); outline-offset: 2px; }
++  #aegisResult:not(:empty) {
++    background: var(--leo-color-systemfeedback-info-background);
++    color: var(--leo-color-systemfeedback-info-text);
++    margin-top: 14px;
++    padding: 12px 16px;
++    border-radius: 8px;
++    overflow-wrap: anywhere;
++  }
++  #aegisResult[data-state=aegisReview]:not(:empty) {
++    background: var(--leo-color-systemfeedback-warning-background);
++    color: var(--leo-color-systemfeedback-warning-text);
++  }
++  #aegisResult strong { display: block; margin-bottom: 4px; }
+ </style>
+ 
+ <settings-section
+   id="shields"
+   page-title="$i18n{braveShieldsTitle}">
+ 
++  <template is="dom-if" if="[[aegisEnabled_]]">
++    <section id="aegisPanel" aria-labelledby="aegisTitle">
++      <h2 id="aegisTitle">$i18n{aegisTitle}<small>$i18n{aegisDemo}</small></h2>
++      <p>$i18n{aegisIntro}</p>
++      <label for="aegisUrl">$i18n{aegisUrl}</label>
++      <div class="aegis-controls">
++        <input id="aegisUrl" type="text" inputmode="url" dir="ltr"
++            autocomplete="off" autocapitalize="none" spellcheck="false"
++            placeholder="https://tracker.example.test" on-input="resetResult_"
++            on-keydown="onRuleKey_">
++        <button id="aegisCheck" type="button" on-click="checkRules_">$i18n{aegisCheck}</button>
++        <button id="aegisClear" type="button" on-click="onClearRules_">$i18n{aegisClear}</button>
++      </div>
++      <div id="aegisResult" role="status" aria-live="polite" aria-atomic="true"></div>
++    </section>
++  </template>
++
+   <div class="settings-box first">
+     <div class="flex">
+       <div class="label shields-primary-title">$i18n{braveShieldsDefaultsSectionTitle}</div>
+diff --git a/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.ts b/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.ts
+index c8324e5e2..71ecfab23 100644
+--- a/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.ts
++++ b/browser/resources/settings/default_brave_shields_page/default_brave_shields_page.ts
+@@ -64,6 +64,11 @@ class BraveShieldsPage extends BraveShieldsPageBase {
+ 
+   static get properties () {
+     return {
++      aegisEnabled_: {
++        type: Boolean,
++        readOnly: true,
++        value: () => loadTimeData.getBoolean('aegisSiteRulesEnabled'),
++      },
+       adControlTypes_: {
+         readOnly: true,
+         type: Array,
+@@ -173,6 +178,7 @@ class BraveShieldsPage extends BraveShieldsPageBase {
+     }
+   }
+ 
++  private declare aegisEnabled_: boolean
+   private declare adControlTypes_: ControlType[]
+   private declare adControlType_: 'allow' | 'block' | 'block_third_party'
+   private declare isAdBlockRoute_: boolean
+@@ -197,9 +203,78 @@ class BraveShieldsPage extends BraveShieldsPageBase {
+     DefaultBraveShieldsBrowserProxyImpl.getInstance()
+ 
+   private hasConnectedBefore_ = false
++  private aegisRequest_ = 0
++
++  private clearSiteRules_ = () => {
++    this.resetResult_()
++    const input = this.shadowRoot?.querySelector<HTMLInputElement>('#aegisUrl')
++    if (input) input.value = ''
++  }
++
++  resetResult_ () {
++    ++this.aegisRequest_
++    const output = this.shadowRoot?.querySelector('#aegisResult')
++    output?.replaceChildren()
++    output?.removeAttribute('data-state')
++  }
++
++  onClearRules_ () {
++    this.clearSiteRules_()
++    this.shadowRoot?.querySelector<HTMLInputElement>('#aegisUrl')?.focus()
++  }
++
++  onRuleKey_ (event: KeyboardEvent) {
++    if (event.key === 'Enter' && !event.isComposing) {
++      event.preventDefault()
++      void this.checkRules_()
++    }
++  }
++
++  async checkRules_ () {
++    const field = this.shadowRoot?.querySelector<HTMLInputElement>('#aegisUrl')
++    const output = this.shadowRoot?.querySelector<HTMLElement>('#aegisResult')
++    if (!field || !output) return
++    this.resetResult_()
++    const serial = this.aegisRequest_
++    const url = field.value
++    let status = 'aegisInvalid'
++    let host = ''
++    if (url && url.length <= 4096 &&
++        new TextEncoder().encode(url).length <= 4096) {
++      try {
++        const result = await this.browserProxy_.checkSiteRules(url)
++        status = result.status
++        host = result.host
++      } catch {
++        status = 'aegisUnavailable'
++      }
++    }
++    if (serial !== this.aegisRequest_ || !this.isConnected) return
++    output.dataset['state'] = status
++    if (host) {
++      const name = document.createElement('strong')
++      name.dir = 'ltr'
++      name.textContent = host
++      output.appendChild(name)
++    }
++    output.append(loadTimeData.getString(status))
++  }
++
++  override disconnectedCallback () {
++    if (this.aegisEnabled_) {
++      window.removeEventListener('pagehide', this.clearSiteRules_)
++      this.removeEventListener('view-exit-start', this.clearSiteRules_)
++      this.clearSiteRules_()
++    }
++    super.disconnectedCallback()
++  }
+ 
+   override connectedCallback () {
+     super.connectedCallback()
++    if (this.aegisEnabled_) {
++      window.addEventListener('pagehide', this.clearSiteRules_)
++      this.addEventListener('view-exit-start', this.clearSiteRules_)
++    }
+ 
+     // WebUiListenerMixin drops its listeners on disconnect, so re-register
+     // and refresh on every connect to pick up changes made while detached.
+diff --git a/browser/ui/BUILD.gn b/browser/ui/BUILD.gn
+index 38e8c7f6b..2d3e80bca 100644
+--- a/browser/ui/BUILD.gn
++++ b/browser/ui/BUILD.gn
+@@ -531,6 +531,7 @@ source_set("ui") {
+       "//brave/browser/ui/webui:brave_sanitized_image_source",
+       "//brave/browser/ui/webui/brave_welcome_page",
+       "//brave/browser/ui/webui/settings/brave_account",
++      "//brave/components/aegis_site_rules",
+       "//brave/browser/workspaces",
+       "//brave/common",
+       "//brave/components/brave_account",
+diff --git a/browser/ui/webui/brave_settings_ui.cc b/browser/ui/webui/brave_settings_ui.cc
+index 61f814134..da9fb6519 100644
+--- a/browser/ui/webui/brave_settings_ui.cc
++++ b/browser/ui/webui/brave_settings_ui.cc
+@@ -208,6 +208,8 @@ void BraveSettingsUI::AddResources(content::WebUIDataSource* html_source,
+                                    Profile* profile) {
+   html_source->AddResourcePaths(kBraveSettingsResources);
+ 
++  html_source->AddBoolean("aegisSiteRulesEnabled",
++                          DefaultBraveShieldsHandler::SiteRulesEnabled());
+   html_source->AddBoolean("isSyncDisabled", !syncer::IsSyncAllowedByFlag());
+   html_source->AddString(
+       "braveProductVersion",
+diff --git a/browser/ui/webui/settings/DEPS b/browser/ui/webui/settings/DEPS
+index e7efb0044..5755212f0 100644
+--- a/browser/ui/webui/settings/DEPS
++++ b/browser/ui/webui/settings/DEPS
+@@ -1,4 +1,5 @@
+ include_rules = [
++  "+brave/components/aegis_site_rules",
+   "+brave/browser/history_embeddings",
+   "+brave/components/brave_adblock/resources",
+   "+brave/components/brave_shields/core/browser",
+diff --git a/browser/ui/webui/settings/brave_settings_localized_strings_provider.cc b/browser/ui/webui/settings/brave_settings_localized_strings_provider.cc
+index 0f6a188ef..9fc8dc0da 100644
+--- a/browser/ui/webui/settings/brave_settings_localized_strings_provider.cc
++++ b/browser/ui/webui/settings/brave_settings_localized_strings_provider.cc
+@@ -423,6 +423,17 @@ void BraveAddCommonStrings(content::WebUIDataSource* html_source,
+       {"deAmpSettingSubLabel", IDS_SETTINGS_DE_AMP_SUB_LABEL},
+       {"debounceSettingLabel", IDS_SETTINGS_DEBOUNCE_LABEL},
+       {"debounceSettingSubLabel", IDS_SETTINGS_DEBOUNCE_SUB_LABEL},
++      {"aegisTitle", IDS_SETTINGS_AEGIS_TITLE},
++      {"aegisDemo", IDS_SETTINGS_AEGIS_DEMO},
++      {"aegisIntro", IDS_SETTINGS_AEGIS_INTRO},
++      {"aegisUrl", IDS_SETTINGS_AEGIS_URL},
++      {"aegisCheck", IDS_SETTINGS_AEGIS_CHECK},
++      {"aegisClear", IDS_SETTINGS_AEGIS_CLEAR},
++      {"aegisInvalid", IDS_SETTINGS_AEGIS_INVALID},
++      {"aegisReview", IDS_SETTINGS_AEGIS_REVIEW},
++      {"aegisException", IDS_SETTINGS_AEGIS_EXCEPTION},
++      {"aegisNoMatch", IDS_SETTINGS_AEGIS_NO_MATCH},
++      {"aegisUnavailable", IDS_SETTINGS_AEGIS_UNAVAILABLE},
+       {"braveShieldsTitle", IDS_SETTINGS_BRAVE_SHIELDS_TITLE},
+       {"braveShieldsDefaultsSectionTitle",
+        IDS_SETTINGS_BRAVE_SHIELDS_DEFAULTS_TITLE},
+diff --git a/browser/ui/webui/settings/default_brave_shields_handler.cc b/browser/ui/webui/settings/default_brave_shields_handler.cc
+index 4d5700a66..dda8c77cd 100644
+--- a/browser/ui/webui/settings/default_brave_shields_handler.cc
++++ b/browser/ui/webui/settings/default_brave_shields_handler.cc
+@@ -10,10 +10,12 @@
+ 
+ #include "base/check.h"
+ #include "base/check_op.h"
++#include "base/feature_list.h"
+ #include "base/functional/bind.h"
+ #include "base/values.h"
+ #include "brave/browser/brave_shields/brave_shields_settings_service_factory.h"
+ #include "brave/browser/webcompat_reporter/webcompat_reporter_service_factory.h"
++#include "brave/components/aegis_site_rules/site_rules.h"
+ #include "brave/components/brave_shields/core/browser/brave_shields_settings_service.h"
+ #include "brave/components/brave_shields/core/browser/brave_shields_utils.h"
+ #include "brave/components/brave_shields/core/common/brave_shields_settings_values.h"
+@@ -35,7 +37,49 @@ using brave_shields::ControlTypeToString;
+ DefaultBraveShieldsHandler::DefaultBraveShieldsHandler() = default;
+ DefaultBraveShieldsHandler::~DefaultBraveShieldsHandler() = default;
+ 
++namespace {
++BASE_FEATURE(kAegisSiteRules, base::FEATURE_DISABLED_BY_DEFAULT);
++}  // namespace
++
++bool DefaultBraveShieldsHandler::SiteRulesEnabled() {
++  return base::FeatureList::IsEnabled(kAegisSiteRules);
++}
++
++void DefaultBraveShieldsHandler::CheckSiteRules(const base::ListValue& args) {
++  if (args.size() != 2 || !args[0].is_string() || !args[1].is_string()) {
++    return;
++  }
++  AllowJavascript();
++  auto result = aegis::CheckUrl(args[1].GetString());
++  base::DictValue reply;
++  reply.Set("host", std::move(result.host));
++  switch (result.verdict) {
++    case aegis::Verdict::kInvalid:
++      reply.Set("status", "aegisInvalid");
++      break;
++    case aegis::Verdict::kReviewR1:
++      reply.Set("status", "aegisReview");
++      break;
++    case aegis::Verdict::kExceptionE1:
++      reply.Set("status", "aegisException");
++      break;
++    case aegis::Verdict::kNoMatch:
++      reply.Set("status", "aegisNoMatch");
++      break;
++    case aegis::Verdict::kUnavailable:
++      reply.Set("status", "aegisUnavailable");
++      break;
++  }
++  ResolveJavascriptCallback(args[0], std::move(reply));
++}
++
+ void DefaultBraveShieldsHandler::RegisterMessages() {
++  if (SiteRulesEnabled()) {
++    web_ui()->RegisterMessageCallback(
++        "aegisCheckSiteRules",
++        base::BindRepeating(&DefaultBraveShieldsHandler::CheckSiteRules,
++                            base::Unretained(this)));
++  }
+   profile_ = Profile::FromWebUI(web_ui());
+   brave_shields_settings_ =
+       BraveShieldsSettingsServiceFactory::GetForProfile(profile_);
+diff --git a/browser/ui/webui/settings/default_brave_shields_handler.h b/browser/ui/webui/settings/default_brave_shields_handler.h
+index eb1b8cb91..41a137522 100644
+--- a/browser/ui/webui/settings/default_brave_shields_handler.h
++++ b/browser/ui/webui/settings/default_brave_shields_handler.h
+@@ -28,6 +28,7 @@ class DefaultBraveShieldsHandler
+       public content_settings::Observer,
+       public content_settings::CookieSettings::Observer {
+  public:
++  static bool SiteRulesEnabled();
+   DefaultBraveShieldsHandler();
+   DefaultBraveShieldsHandler(const DefaultBraveShieldsHandler&) = delete;
+   DefaultBraveShieldsHandler& operator=(const DefaultBraveShieldsHandler&) =
+@@ -50,6 +51,7 @@ class DefaultBraveShieldsHandler
+   void OnThirdPartyCookieBlockingChanged(
+       bool block_third_party_cookies) override;
+ 
++  void CheckSiteRules(const base::ListValue& args);
+   void SetAdControlType(const base::ListValue& args);
+   void IsAdControlEnabled(const base::ListValue& args);
+   void SetCosmeticFilteringControlType(const base::ListValue& args);

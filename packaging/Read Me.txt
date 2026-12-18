@@ -1,0 +1,36 @@
+AEGIS BROWSER    •    Apple Silicon test preview    •    v0.1.0-alpha.1
+
+Use test data only. This build is unsigned by a Developer ID, has no
+notarization and cannot update itself. Avoid personal logins and sensitive
+browsing. No support for Intel Macs, Windows, Linux or mobile devices.
+The bundle declares macOS 13 or later. Tested on an M4 running macOS 27.4.
+
+1. Extract the entire ZIP to a writable folder. Keep Runtime in place.
+2. Double-click Open Aegis.command. Keep the Terminal window open.
+3. Look for Site Rules in Settings > Shields. Paste one of the examples
+   into the Site Rules field and select Check locally.
+
+   https://tracker.example.test/         Matched local review rule R1
+   https://docs.tracker.example.test/    Matched local exception E1
+
+These two demo rules neither block pages nor determine whether a site is safe.
+Other browser features may make ordinary background network connections.
+
+Quit with Command-Q. The launcher starts with a fresh temporary profile
+and a mock keychain each time. Bookmarks and settings do not carry over
+between launches. Temporary files may remain until macOS cleans them up.
+
+macOS may block software that has not been signed and notarized. If it does,
+leave the protections in place. Build from the published source instead,
+or wait for a signed release. Do not move the app out of Runtime.
+
+Source, patches and instructions
+https://github.com/sam0786-xyz/aegis-browser/tree/v0.1.0-alpha.1
+Updates and checksums
+https://github.com/sam0786-xyz/aegis-browser/releases
+Report problems with steps and version details. Remove personal data first.
+https://github.com/sam0786-xyz/aegis-browser/issues
+
+This independent project uses Brave Core v1.101.66 and Chromium 159.0.8154.107.
+The Notices folder includes corresponding source references, upstream license
+texts and a dependency inventory. Some upstream labels and services remain.

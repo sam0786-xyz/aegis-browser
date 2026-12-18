@@ -2,9 +2,20 @@
 
 Aegis is an experimental desktop browser for macOS on Apple Silicon. It is built as a small patch series on top of [Brave Core](https://github.com/brave/brave-core) and the Chromium revision Brave selects.
 
-Its first feature is **Site Rules**: a panel in `brave://settings/shields` where you paste a URL and select **Check locally**. Chromium parses the URL, Rust code checks the hostname against a tiny local rule set, and the panel shows which rule matched. The URL is never opened and no outside service is contacted. A result does not say whether a site is safe.
+## Download the Apple Silicon preview
 
-> **Status: local development build only.** Not signed, notarized or ready for distribution. Use made-up data and don't sign in to personal accounts. See [docs/RELEASE.md](docs/RELEASE.md) for the open release checks.
+**[Download Aegis 0.1.0-alpha.1 for macOS (ZIP, 991 MiB)](https://github.com/sam0786-xyz/aegis-browser/releases/download/v0.1.0-alpha.1/Aegis-Browser-0.1.0-alpha.1-macOS-arm64.zip)** · [SHA-256](https://github.com/sam0786-xyz/aegis-browser/releases/download/v0.1.0-alpha.1/Aegis-Browser-0.1.0-alpha.1-macOS-arm64.zip.sha256) · [Release notes](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.1)
+
+> **For testing only.** This public prerelease has no Developer ID signature, notarization or automatic browser updates. Use made-up data and avoid personal accounts. macOS may block the download from running. If that happens, leave security protections enabled and wait for a signed release or build from source. [Open release checks](docs/RELEASE.md)
+
+The bundle requires an Apple Silicon Mac and declares macOS 13 as its minimum. Testing so far covers an M4 running macOS 27.4. GitHub’s **Code → Download ZIP** contains only the project source.
+
+1. Extract the entire release ZIP. Keep the `Runtime` folder next to the launcher.
+2. Double-click **Open Aegis.command**. Leave Terminal open while Aegis runs. The first launch can take a few minutes.
+3. In **Settings → Shields → Site Rules**, paste `https://tracker.example.test/` and select **Check locally**. Expect review rule **R1**. Try `https://docs.tracker.example.test/` for exception **E1**.
+4. Quit with **Command-Q**. Each launch starts a new temporary profile. Bookmarks and settings do not carry over. Temporary files may remain on disk.
+
+Site Rules checks the hostname against two local demo rules without visiting the URL. It does not block pages or decide whether a site is safe. Other browser features can make ordinary background network requests.
 
 Aegis is an independent project. It is not affiliated with or endorsed by Brave Software or Google.
 
@@ -16,7 +27,7 @@ This repo holds the Aegis changes and tooling, not the browser source. The Brave
 
 | Path | Contents |
 | --- | --- |
-| [patches/](patches) | The five patches applied to Brave Core v1.101.66, with a SHA-256 manifest |
+| [patches/](patches) | The six patches applied to Brave Core v1.101.66, with a SHA-256 manifest |
 | [scripts/](scripts) | Build helper (`native.py`), patch replay (`replay.py`), browser tests and measurements |
 | [lab/](lab) | Rust contract tests for Site Rules, plus a local smoke-test page |
 | [docs/](docs) | Architecture, build notes, upstream pins, status, migrations and release checklist |
@@ -32,6 +43,7 @@ This repo holds the Aegis changes and tooling, not the browser source. The Brave
 | `03-mac-identity` | Separate app name, bundle ID, icon and profile location |
 | `04-container-names` | Optional Rust validator for container names, behind `AegisRustContainerNames` |
 | `05-license-path` | Fixes a license file path in the credits generator |
+| `06-reproducible-paths` | Removes local checkout paths from Rust diagnostics in the macOS package |
 
 ## Upstream pins
 
@@ -42,7 +54,7 @@ This repo holds the Aegis changes and tooling, not the browser source. The Brave
 
 Details and verification steps are in [docs/UPSTREAM.md](docs/UPSTREAM.md).
 
-## Requirements
+## Requirements for building from source
 
 - Apple Silicon Mac
 - Full Xcode with a current macOS SDK, and the Metal toolchain (`xcodebuild -downloadComponent MetalToolchain`)
@@ -69,7 +81,7 @@ for p in patches/0*.patch; do git -C src/brave apply --check "../../$p" && git -
 python3 scripts/native.py build      # ARM64 component build in src/out/Component_arm64
 ```
 
-## Run
+## Run a local build
 
 ```sh
 ./"Open Aegis.command"
@@ -82,6 +94,7 @@ To turn the features off, launch without `--enable-features=AegisSiteRules,Aegis
 ## Test
 
 ```sh
+sh scripts/check-portable.sh        # patch contract tests without Chromium
 sh scripts/check.sh                 # syntax, formatting, Clippy, Rust tests, patch checksums
 python3 scripts/native.py tests     # native GoogleTests for Site Rules
 python3 -B scripts/replay.py        # regenerate patches; check clean apply and reversal
@@ -91,7 +104,7 @@ python3 -B scripts/replay.py        # regenerate patches; check clean apply and 
 
 The Rust lab in `lab/aegis_site_rules` reads its library from the patched Brave tree (`src/brave/components/aegis_site_rules/policy/lib.rs`), so apply the patches before running `cargo test` there.
 
-Latest results are in [docs/STATUS.md](docs/STATUS.md).
+The portable check needs Git, shasum, Node and Rust with rustfmt and Clippy. It applies the policy patch in a temporary folder and runs the contract tests offline. See [docs/STATUS.md](docs/STATUS.md) for the latest results.
 
 ## How Site Rules works
 

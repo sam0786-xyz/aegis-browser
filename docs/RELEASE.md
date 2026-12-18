@@ -1,20 +1,26 @@
-# Aegis Browser · local development only
+# Aegis Browser release checklist
 
-**Public release blocked.** This ARM64 component build depends on the surrounding output directory and uses an ad hoc signature. Keep it in place. The test launcher uses a mock keychain and a new temporary profile each time. Use synthetic data and avoid personal sign-ins.
+[0.1.0-alpha.1](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.1) is a public Apple Silicon test preview. **Production release remains blocked.** The preview uses an ad hoc signature and has no Developer ID signature, notarization or automatic browser updates. macOS may block it. Keep protections enabled. Keep the component app with its libraries in `Runtime`. The launcher uses a mock keychain and a new temporary profile each time. Avoid personal logins and sensitive data.
 
 | Check | Result | Evidence or remaining work |
 | --- | --- | --- |
-| Baseline and local patches | Pass | [Source pins](UPSTREAM.md), [five patches](../patches), SHA-256 manifest, verified same-revision replay and reversal |
-| Next upstream release and security fixes | Blocked | On 17 December 2026 the latest stable was still [v1.101.66](https://github.com/brave/brave-browser/releases/tag/v1.101.66). No newer stable target to test. No independent security audit. |
+| Baseline and local patches | Pass | [Source pins](UPSTREAM.md), [six patches](../patches), SHA-256 manifest, verified same-revision replay and reversal |
+| Next upstream release and security fixes | Blocked | On 18 December 2026 the latest stable was still [v1.101.66](https://github.com/brave/brave-browser/releases/tag/v1.101.66). No newer stable target to test. No independent security audit. |
 | Identity and profile isolation | Pass | Aegis Browser.app, local.aegis.Browser.development, separate helpers, profile locations and persistent isolated bookmark. Upstream binary digest and HTTP/HTTPS defaults unchanged. |
 | Site Rules and native regression subset | Pass | Six Cargo, six native policy and 68 container tests in each feature configuration. Browser smoke and panel checks passed. [Scope](ARCHITECTURE.md) |
 | Whole browser suite, accessibility and external services | Untested | No complete Chromium suite, manual VoiceOver review or store installation. Actual Safe Browsing, filter updates and per-site blocking require separate fixtures. |
-| License notices and source obligations | Blocked | [Brave notices](../src/brave/LICENSE) and [Chromium notices](../src/LICENSE) preserved. Distribution rights, trademarks, source provision and bundled dependency notices need review. |
-| Dependency inventory | Untested | Git pins, DEPS and pnpm lockfile recorded. Complete per-binary inventory and license audit outstanding. |
+| License notices and source obligations | Blocked | [Brave notices](https://github.com/brave/brave-core/blob/c4afd8b28f3b3894d124b312bcddfa762919b570/LICENSE) and [Chromium notices](https://chromium.googlesource.com/chromium/src/+/159.0.8154.107/LICENSE) preserved. Distribution rights, trademarks, source provision and bundled dependency notices need review. |
+| Dependency inventory | Partial | [595 records](DEPENDENCIES.csv) include 594 with license paths and hashes. The bs58 package lacks a local license file. See diagnostics below. |
 | macOS signing, notarization and clean installation | Blocked | Local identity only. No controlled production ID, Developer ID, notarized installer or clean-machine verification. |
 | Updates, signature verification, failure recovery | Blocked | No app feed in the application plist. Sparkle and Chrome updater disabled for this build. No signed staging update, tamper test or recovery rehearsal. Component and extension services are separate. |
 | Privacy and support | Blocked | Define retention, service disclosures, support ownership, patch response and vulnerability reporting. Demo folders can remain on disk after quit. |
 | Performance comparison | Untested | See measurements below. A matched clean baseline and cold boot measurements are missing. |
+
+## Inventory and local packaging
+
+Run `python3 -B scripts/inventory.py` to reproduce the GN target and direct npm inventory. Patch 05 corrects the futures-retry license path. The inventory has 543 GN entries, 51 additional npm entries with files and one unresolved npm record. Scanner classifications are diagnostics. They do not establish redistribution rights. Check the unresolved bs58 notice, reciprocal and unknown classifications, and the scanner warnings for Catapult, two Perfetto proto directories, Rust, Crubit, SwiftShader LLVM and Marl. The Crashpad zlib wrapper points to missing nested metadata while the build also includes the top-level zlib entry. The npm metadata presence check passed. Verify actual shipped contents and notices before production release.
+
+The preview includes the patches, upstream source links, inventory and 854 combined notice files. A [separate bs58 license](../packaging/notices/bs58-LICENSE.txt) comes from the [upstream project](https://github.com/cryptocoinjs/bs58/blob/ec21ace130d0c08cc317448952b679ec1b93f17d/LICENSE). The exact package notice and other scanner findings still need review. See [packaging and verification](BUILD.md#apple-silicon-test-archive).
 
 ## External capabilities
 
@@ -22,11 +28,11 @@ No independent production credentials or service agreements were configured. Wid
 
 ## Replay and next update
 
-1. Verify the recorded SHA-256 manifest with `shasum -a 256 -c patches/SHA256SUMS`. The five patches add the Rust library, trusted settings UI, macOS identity, optional name validator and a license notice path fix. From this modified workspace `python3 -B scripts/replay.py` regenerates those patches and checks application and reversal using a separate temporary index. It leaves the real index and working files intact. The pinned tree was `b7fa4b785e012cf9cbadf11350fd5230800b12e9`, the patched tree `8e1644f373e09a0fd6718da9609948fc70512582`. Reversal reproduced the pinned tree.
-2. For the next stable release, review the official notes, tag signature and Chromium revision. Use an independent clean checkout, recheck that revision's build procedure, update the helper pins there and verify space before sync. The current 71 GiB free leaves about 31 GiB usable above the reserve. The first initialization consumed roughly 57 GiB before compilation. Do not force a sync over this workspace.
+1. Verify the recorded SHA-256 manifest with `shasum -a 256 -c patches/SHA256SUMS`. The six patches add the Rust library, trusted settings UI, macOS identity, optional name validator a license notice path fix and macOS build path remapping. From this modified workspace `python3 -B scripts/replay.py` regenerates those patches and checks application and reversal using a separate temporary index. It leaves the real index and working files intact. The pinned tree was `b7fa4b785e012cf9cbadf11350fd5230800b12e9`, the patched tree `0739f6e72c787a8ae9bdaed31d6baeeb9b7647b9`. Reversal reproduced the pinned tree.
+2. For the next stable release, review the official notes, tag signature and Chromium revision. Use an independent clean checkout, recheck that revision's build procedure, update the helper pins there and verify space before sync. The current 74 GiB free leaves about 34 GiB usable above the reserve. The first initialization consumed roughly 57 GiB before compilation. Do not force a sync over this workspace.
 3. Build and measure the clean baseline first. Apply the patches in order with git apply --check followed by git apply in the new Brave Core tree. Review drift per patch, rebuild and repeat all [checks](BUILD.md). Validate a signed staging update and recovery from an interrupted or invalid update on disposable data before release. Revert only in the isolated checkout. Never downgrade a personal profile.
 
-No CI service, paid runner, external publication or signing job was configured. Use scripts/check.sh for the local quick checks. Reserve native jobs for a trusted ARM64 runner after toolchain and disk preflight. Keep release credentials out of changes from untrusted sources.
+The read-only [policy workflow](../.github/workflows/local-policy.yml) runs the portable check on relevant pull requests or by manual trigger. The script passed locally. The workflow has no signing or publishing step. Use scripts/check.sh to include native formatting checks. Reserve native jobs for a trusted ARM64 runner after toolchain and disk preflight. Keep release credentials out of changes from untrusted sources.
 
 ## Aegis measurements
 

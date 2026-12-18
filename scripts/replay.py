@@ -33,6 +33,8 @@ parts = {
                            "components/containers/core/common/features.cc",
                            "components/containers/core/common/features.h"],
     "05-license-path": ["script/brave_license_helper.py"],
+    "06-reproducible-paths": ["components/common/rust_to_wasm.gni",
+                              "third_party/boringtun/build.py"],
 }
 with tempfile.TemporaryDirectory(dir=ROOT / ".local") as directory:
     env = dict(os.environ, GIT_INDEX_FILE=str(Path(directory) / "index"))

@@ -143,11 +143,11 @@ To follow a running job, redirect output to `.local/NAME.log`, write its numeric
 
 ## Current Aegis development build
 
-Double-click **Open Aegis.command** in the project folder. Keep its Terminal window open while using the demo. Quit from Aegis with Command-Q. It opens Site Rules in Shields with two development switches. Try `https://tracker.example.test/` for review and `https://docs.tracker.example.test/` for the exception. Use test data only. Every launch creates a fresh private folder under the macOS temporary directory. Data can remain on disk until cleaned by macOS. The first test profiles under .local were subject to intermittent stalls in macOS backup metadata lookups during SQLite work. Moving disposable profiles to the system temporary directory resolved the observed shutdown issue. Do not copy the old Brave Browser Development.app from the shared output. Its framework name is obsolete after relinking.
+Double-click **Open Aegis.command** in the project folder. Keep its Terminal window open while using the demo. Quit from Aegis with Command-Q. It opens Site Rules in Shields with two development switches. Try `https://tracker.example.test/` for review and `https://docs.tracker.example.test/` for the exception. Use test data only. Every launch creates a fresh private folder under the macOS temporary directory. Data can remain on disk until cleaned by macOS. The first test profiles under .local were subject to intermittent stalls in macOS backup metadata lookups during SQLite work. Moving disposable profiles to the system temporary directory resolved the observed shutdown issue. The obsolete upstream development bundles were removed after testing the current app independently.
 
-The current executable is `src/out/Component_arm64/Aegis Browser.app/Contents/MacOS/Aegis Browser`. The surrounding output is about 13 GiB. The normal product data directory configured in the plist is Aegis/Aegis-Browser-Development under Application Support. The launcher overrides that path. Settings use the development bundle ID. The default storage service and account names are scoped to Aegis Development. No real keychain entry was tested. The launcher sets --use-mock-keychain. No installer ran. The application, helper bundles, local source and generated files stay in the project. Profiles and OS-managed caches or preferences are separate. Never remove upstream Brave data when retiring this demo.
+The current executable is `src/out/Component_arm64/Aegis Browser.app/Contents/MacOS/Aegis Browser`. The surrounding output is about 11 GiB. The normal product data directory configured in the plist is Aegis/Aegis-Browser-Development under Application Support. The launcher overrides that path. Settings use the development bundle ID. The default storage service and account names are scoped to Aegis Development. No real keychain entry was tested. The launcher sets --use-mock-keychain. No installer ran. The application, helper bundles, local source and generated files stay in the project. Profiles and OS-managed caches or preferences are separate. Never remove upstream Brave data when retiring this demo.
 
-To recreate the source after a fresh, successful pinned init, check patches/SHA256SUMS from the project root and apply patches/01 through 04 in order with `git -C src/brave apply` and an absolute patch path. Skip this step in the already patched workspace. scripts/icon.sh regenerates artwork from the Swift source into .local/art. The macOS patch already includes the generated files.
+To recreate the source after a fresh, successful pinned init, check patches/SHA256SUMS from the project root and apply patches/01 through 06 in order with `git -C src/brave apply` and an absolute patch path. Skip this step in the already patched workspace. scripts/icon.sh regenerates artwork from the Swift source into .local/art. The macOS patch already includes the generated files.
 
 Run these commands one at a time from the project root. The identity test also needs the installed upstream Brave Browser.app.
 
@@ -166,3 +166,27 @@ src/out/Component_arm64/aegis_container_tests --single-process-tests --disable-f
 ```
 
 To disable both experiments, omit the launcher enable-features argument in a separate isolated test run. The compiled defaults leave both off. Stable rustfmt may report ignored nightly-only configuration directives from Chromium. The bridge formatting check uses the pinned native rustfmt.
+
+### Test profiles and package checks
+
+Only the automated test harness removes profiles after a successful exit. It checks that the folder identity still matches the one it created and that the browser closed normally. To keep test logs, set `AEGIS_KEEP_TESTS=1`. Demo profiles are never selected by this automation. The optional local test package can be checked with `AEGIS_PACKAGE=1 .local/node-v26.15.0-darwin-arm64/bin/node scripts/smoke.mjs` if dist/Aegis-Browser-test exists. The package is excluded from Git. Keep the libraries alongside the app.
+
+## Apple Silicon test archive
+
+After a successful patched build, run `python3 -B scripts/package-preview.py` with Python 3.11 or newer. This stages the app, adjacent libraries, launcher and notices, checks for broken links and local paths, then creates the ZIP and SHA-256 file in `dist`. It refuses to overwrite an existing archive. Packaging does not sign, notarize or upload the app.
+
+To verify the archive, extract to a fresh directory and run the browser checks against that copy. The smoke test connects to example.com. Quit the test browser before removing the temporary extraction.
+
+```sh
+set -e
+name=Aegis-Browser-0.1.0-alpha.1-macOS-arm64
+(cd dist && shasum -a 256 -c "$name.zip.sha256")
+work="$(mktemp -d)"
+ditto -x -k "dist/$name.zip" "$work/"
+export AEGIS_PREVIEW_DIR="$work/$name"
+(cd "$AEGIS_PREVIEW_DIR/Notices" && shasum -a 256 -c patches/SHA256SUMS)
+test -x "$AEGIS_PREVIEW_DIR/Open Aegis.command"
+.local/node-v26.15.0-darwin-arm64/bin/node scripts/smoke.mjs
+.local/node-v26.15.0-darwin-arm64/bin/node scripts/panel.mjs
+unset AEGIS_PREVIEW_DIR
+```

@@ -1,0 +1,33 @@
+diff --git a/components/common/rust_to_wasm.gni b/components/common/rust_to_wasm.gni
+index 010aeae91..b3f0ebb0e 100644
+--- a/components/common/rust_to_wasm.gni
++++ b/components/common/rust_to_wasm.gni
+@@ -62,6 +62,13 @@ template("rust_to_wasm") {
+ 
+     response_file_contents += rust_host_response_file_contents
+ 
++    if (is_mac) {
++      # Rust diagnostic strings in bundled WASM should use a stable prefix.
++      response_file_contents +=
++          [ "CARGO_ENCODED_RUSTFLAGS=--remap-path-prefix=" + rebase_path("//") +
++            "=/aegis/src" ]
++    }
++
+     response_file_contents += [
+       "abs@./wasm-pack$host_exe_suffix",
+       "--log-level",
+diff --git a/third_party/boringtun/build.py b/third_party/boringtun/build.py
+index caa2a9a42..8ec487849 100755
+--- a/third_party/boringtun/build.py
++++ b/third_party/boringtun/build.py
+@@ -595,6 +595,10 @@ def _run_cargo(
+         )
+ 
+     rustflags = _target_rustflags(target_os, libname)
++    if target_os == 'mac':
++        # Keep the developer's checkout path out of release diagnostics.
++        src_root = Path(__file__).resolve().parents[3]
++        rustflags.append(f'--remap-path-prefix={src_root}=/aegis/src')
+     if rustflags:
+         rustflags_toml = '[' + ', '.join(f'"{f}"' for f in rustflags) + ']'
+         cmd.extend(

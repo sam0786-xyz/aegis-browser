@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {readFileSync, writeFileSync} from 'node:fs'
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {launch,newProfile,root,deepFind,until} from './browser.mjs'
 
@@ -10,7 +10,9 @@ const screen = async (page, name) => {
   if (!process.env.AEGIS_CAPTURE) return
   await page.command('Page.bringToFront')
   const {data} = await page.command('Page.captureScreenshot',{format:'png', fromSurface:process.env.AEGIS_CAPTURE !== 'view'})
-  writeFileSync(join(root,'.local',name+'.png'),Buffer.from(data,'base64'))
+  const screenshots = join(root,'docs','screenshots')
+  mkdirSync(screenshots,{recursive:true})
+  writeFileSync(join(screenshots,name+'.png'),Buffer.from(data,'base64'))
 }
 const review = 'Matched local review rule R1.'
 const exception = 'Matched local exception E1.'

@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process'
-import {mkdtempSync, openSync} from 'node:fs'
+import {closeSync, lstatSync, mkdtempSync, openSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -8,8 +8,28 @@ import {once} from 'node:events'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const out = join(root, 'src/out/Component_arm64')
-export const exe = join(out, 'Aegis Browser.app/Contents/MacOS/Aegis Browser')
-export const newProfile = () => mkdtempSync(join(tmpdir(), 'aegis-test-'))
+const runtime = process.env.AEGIS_PREVIEW_DIR
+  ? join(process.env.AEGIS_PREVIEW_DIR,'Runtime') : out
+export const exe = join(runtime, 'Aegis Browser.app/Contents/MacOS/Aegis Browser')
+// Track only disposable profiles created by this test process. Demo profiles
+// and folders left by other processes must never be selected for removal.
+const profiles = new Map()
+export function newProfile() {
+  const path = mkdtempSync(join(tmpdir(), 'aegis-automation-'))
+  profiles.set(path, {stat:lstatSync(path), active:0})
+  return path
+}
+
+process.on('exit', code => {
+  if (code !== 0 || process.env.AEGIS_KEEP_TESTS) return
+  for (const [path, {stat,active}] of profiles) {
+    if (active) continue
+    const current = lstatSync(path,{throwIfNoEntry:false})
+    if (current?.isDirectory() && current.ino === stat.ino && current.dev === stat.dev) {
+      rmSync(path,{recursive:true})
+    }
+  }
+})
 export async function until(check, label, timeout = 20000) {
   const deadline = Date.now() + timeout
   while (Date.now() < deadline) {
@@ -28,10 +48,15 @@ export function launch(profile, flags = [], binary = exe) {
     disabled.push(flag.slice('--disable-features='.length))
     return false
   })
+  const managed = profiles.get(profile)
+  if (!managed) throw Error('Tests require a new isolated profile')
+  const log = openSync(join(profile,'test.log'),'a',0o600)
   const child = spawn(binary, ['--user-data-dir='+profile, '--no-first-run',
     '--no-default-browser-check', '--enable-automation', '--disable-features='+disabled.join(','), '--use-mock-keychain', '--remote-debugging-pipe',
     ...flags, 'about:blank'], {stdio: ['ignore','ignore',
-      openSync(join(profile, 'test.log'), 'a', 0o600), 'pipe','pipe']})
+      log, 'pipe','pipe']})
+  closeSync(log)
+  managed.active++
   const exit = once(child, 'exit')
   const pending = new Map()
   let next = 0, buffer = ''
@@ -46,7 +71,8 @@ export function launch(profile, flags = [], binary = exe) {
       else for (const observe of observers) observe(msg)
     }
   })
-  child.once('exit', () => {
+  child.once('exit', (code) => {
+    if (code === 0) managed.active--
     for (const cb of pending.values()) cb({error:{message:'browser exited'}})
   })
   function send(method, params = {}, sessionId) {
@@ -54,7 +80,10 @@ export function launch(profile, flags = [], binary = exe) {
       if (child.exitCode !== null || child.signalCode) return reject(Error('Browser exited'))
       const id = ++next
       if (process.env.TRACE_TEST) console.log("send", id, method)
-      const timer = setTimeout(() => {pending.delete(id); reject(Error(method+' timeout'))}, method === 'Page.captureScreenshot' ? 8000 : 180000)
+      // The first launch after extraction can spend several minutes loading libraries.
+      const coldStart = id === 1 && process.env.AEGIS_PREVIEW_DIR
+      const timeout = coldStart ? 360000 : method === 'Page.captureScreenshot' ? 8000 : 180000
+      const timer = setTimeout(() => {pending.delete(id); reject(Error(method+' timeout'))}, timeout)
       pending.set(id, msg => {
         pending.delete(id)
         clearTimeout(timer)

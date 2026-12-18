@@ -4,6 +4,9 @@ import {join} from 'node:path'
 import {createServer} from 'node:http'
 import assert from 'node:assert/strict'
 
+const binary = process.env.AEGIS_PACKAGE
+  ? join(root,'dist/Aegis-Browser-test/Aegis Browser.app/Contents/MacOS/Aegis Browser')
+  : exe
 const profile = newProfile()
 const files = {'/index.html':'text/html','/smoke.js':'text/javascript','/smoke.css':'text/css','/baseline.txt':'text/plain'}
 const server = createServer((req,res)=>{
@@ -15,11 +18,11 @@ const server = createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const fixture = 'http://127.0.0.1:'+server.address().port+'/index.html'
 const check = (value,label) => {assert.ok(value,label); console.log('PASS',label)}
-let browser = launch(profile)
+let browser = launch(profile,[],binary)
 try {
   const v = await browser.tab('brave://version/')
   const text = await v.evaluate('document.body.innerText')
-  check(text.includes(exe) && text.includes(profile+'/Default'), 'version page binary and isolated profile')
+  check(text.includes(binary) && text.includes(profile+'/Default'), 'version page binary and isolated profile')
   const local = await browser.tab(fixture)
   check(await local.evaluate(`document.querySelector('#count').click(); document.querySelector('output').value==='1'`),'local JavaScript')
   await local.evaluate("document.querySelector('a').click()")
@@ -57,7 +60,7 @@ try {
   check(!!id,'test bookmark created')
   await browser.close()
   console.log('PASS clean shutdown')
-  browser = launch(profile)
+  browser = launch(profile,[],binary)
   const restarted = await browser.tab('brave://bookmarks/')
   check(await restarted.evaluate(`chrome.bookmarks.get(${JSON.stringify(id)}).then(([b])=>b.title==='Aegis baseline' && b.url==='https://example.test/')`),'bookmark after restart')
 } finally {

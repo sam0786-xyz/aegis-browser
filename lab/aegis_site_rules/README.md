@@ -34,4 +34,4 @@ See [contract tests](tests/contract.rs) for the reusable native test cases and [
 
 ## Native source
 
-The library now lives in [the Brave component](../../src/brave/components/aegis_site_rules/policy/lib.rs). Cargo reads this single implementation via `[lib].path`. Keep the workspace layout intact when running the lab. See [the native build and test commands](../../docs/ARCHITECTURE.md).
+The library now lives in [the Brave component](../../patches/01-site-rules.patch). Cargo reads this single implementation via `[lib].path`. Keep the workspace layout intact when running the lab. See [the native build and test commands](../../docs/ARCHITECTURE.md).

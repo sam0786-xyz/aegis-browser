@@ -9,7 +9,8 @@ import tempfile
 
 from native import BRAVE, BRAVE_SHA, CHROMIUM_SHA, ROOT, STOP_AT, check_revision, free_space
 
-name = "Aegis-Browser-0.1.0-alpha.1-macOS-arm64"
+version = "0.1.0-alpha.2"
+name = f"Aegis-Browser-{version}-macOS-arm64"
 source = ROOT / "src"
 out = source / "out/Component_arm64"
 dest = ROOT / "dist"
@@ -38,8 +39,8 @@ def notices(folder):
     shutil.copyfile(ROOT / "packaging/notices/bs58-LICENSE.txt", folder / "bs58-LICENSE.txt")
     shutil.copytree(ROOT / "patches", folder / "patches")
     (folder / "Sources.txt").write_text(
-        "Aegis Browser v0.1.0-alpha.1\n"
-        "https://github.com/sam0786-xyz/aegis-browser/tree/v0.1.0-alpha.1\n"
+        f"Aegis Browser v{version}\n"
+        f"https://github.com/sam0786-xyz/aegis-browser/tree/v{version}\n"
         "Use the tagged README for toolchain and build instructions. The included patches\n"
         "are the modifications to the pinned Brave Core source. Apply in numeric order.\n"
         f"https://github.com/brave/brave-core/tree/{BRAVE_SHA}\n"
@@ -48,7 +49,7 @@ def notices(folder):
         "project notice comes from the upstream repository at the following revision.\n"
         "https://github.com/cryptocoinjs/bs58/blob/ec21ace130d0c08cc317448952b679ec1b93f17d/LICENSE\n"
         "The inventory records source scanner results. Review remains open.\n"
-        "https://github.com/sam0786-xyz/aegis-browser/blob/v0.1.0-alpha.1/docs/RELEASE.md\n")
+        f"https://github.com/sam0786-xyz/aegis-browser/blob/v{version}/docs/RELEASE.md\n")
     names = {}
     with (folder / "Dependencies.csv").open(newline="") as stream:
         for row in csv.DictReader(stream):
@@ -82,11 +83,23 @@ with tempfile.TemporaryDirectory(dir=dest) as temp:
     runtime.mkdir(parents=True)
     for item in ["Read Me.txt", "Open Aegis.command"]:
         shutil.copy(ROOT / "packaging" / item, stage / item)
+    readme = stage / "Read Me.txt"
+    readme.write_text(readme.read_text().replace("@VERSION@", version))
     notices(stage / "Notices")
     app = "Aegis Browser.app"
     shutil.copytree(out / app, runtime / app, symlinks=True, copy_function=shutil.copy)
     for library in out.glob("*.dylib"):
         shutil.copy(library, runtime / library.name)
+    # The linker only signs each binary. Seal the whole bundle with an ad hoc
+    # signature so macOS can verify it. This is not a Developer ID signature.
+    libraries = sorted(str(path) for path in runtime.glob("*.dylib"))
+    subprocess.run(["codesign", "--force", "--sign", "-", "--timestamp=none", *libraries],
+                   check=True, stderr=subprocess.DEVNULL)
+    subprocess.run(["codesign", "--force", "--deep", "--sign", "-", "--timestamp=none",
+                    runtime / app], check=True, stderr=subprocess.DEVNULL)
+    subprocess.run(["codesign", "--verify", "--deep", "--strict", runtime / app], check=True)
+    subprocess.run(["codesign", "--verify", "--strict", *libraries], check=True)
+    print("Ad hoc bundle signature verified", flush=True)
     for file in stage.rglob("*"):
         if file.is_symlink():
             if os.path.isabs(os.readlink(file)) or not file.resolve(strict=True).is_relative_to(stage):

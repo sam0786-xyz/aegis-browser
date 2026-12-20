@@ -1,6 +1,4 @@
-# Aegis Browser release checklist
-
-[0.1.0-alpha.1](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.1) is a public Apple Silicon test preview. **Production release remains blocked.** The preview uses an ad hoc signature and has no Developer ID signature, notarization or automatic browser updates. macOS may block it. Keep protections enabled. Keep the component app with its libraries in `Runtime`. The launcher uses a mock keychain and a new temporary profile each time. Avoid personal logins and sensitive data.
+[0.1.0-alpha.2](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.2) is the current public Apple Silicon test preview. It replaces [0.1.0-alpha.1](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.1), which macOS stopped from running after a browser download. **Production release remains blocked.** The preview uses an ad hoc signature and has no Developer ID signature, notarization or automatic browser updates. Testers start the launcher from Terminal once, and it clears the macOS download mark from its own folder. Keep the component app with its libraries in `Runtime`. The launcher uses a mock keychain and a new temporary profile each time. Avoid personal logins and sensitive data.
 
 | Check | Result | Evidence or remaining work |
 | --- | --- | --- |

@@ -4,16 +4,19 @@ Aegis is an experimental desktop browser for macOS on Apple Silicon. It is built
 
 ## Download the Apple Silicon preview
 
-**[Download Aegis 0.1.0-alpha.1 for macOS (ZIP, 991 MiB)](https://github.com/sam0786-xyz/aegis-browser/releases/download/v0.1.0-alpha.1/Aegis-Browser-0.1.0-alpha.1-macOS-arm64.zip)** · [SHA-256](https://github.com/sam0786-xyz/aegis-browser/releases/download/v0.1.0-alpha.1/Aegis-Browser-0.1.0-alpha.1-macOS-arm64.zip.sha256) · [Release notes](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.1)
+**[Download Aegis 0.1.0-alpha.2 for macOS (ZIP, 986 MiB)](https://github.com/sam0786-xyz/aegis-browser/releases/download/v0.1.0-alpha.2/Aegis-Browser-0.1.0-alpha.2-macOS-arm64.zip)** · [SHA-256](https://github.com/sam0786-xyz/aegis-browser/releases/download/v0.1.0-alpha.2/Aegis-Browser-0.1.0-alpha.2-macOS-arm64.zip.sha256) · [Release notes](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.2)
 
-> **For testing only.** This public prerelease has no Developer ID signature, notarization or automatic browser updates. Use made-up data and avoid personal accounts. macOS may block the download from running. If that happens, leave security protections enabled and wait for a signed release or build from source. [Open release checks](docs/RELEASE.md)
+> **For testing only.** This prerelease has no Developer ID signature, notarization or automatic browser updates. Use made-up data and avoid personal accounts. [Open release checks](docs/RELEASE.md)
 
-The bundle requires an Apple Silicon Mac and declares macOS 13 as its minimum. Testing so far covers an M4 running macOS 27.4. GitHub’s **Code → Download ZIP** contains only the project source.
+You need an Apple Silicon Mac (M1 or later). Intel Macs are not supported. The app declares macOS 13 as its minimum, and testing so far covers an M4 running macOS 27.4. GitHub's **Code → Download ZIP** contains only the project source, not the app.
 
-1. Extract the entire release ZIP. Keep the `Runtime` folder next to the launcher.
-2. Double-click **Open Aegis.command**. Leave Terminal open while Aegis runs. The first launch can take a few minutes.
-3. In **Settings → Shields → Site Rules**, paste `https://tracker.example.test/` and select **Check locally**. Expect review rule **R1**. Try `https://docs.tracker.example.test/` for exception **E1**.
-4. Quit with **Command-Q**. Each launch starts a new temporary profile. Bookmarks and settings do not carry over. Temporary files may remain on disk.
+1. Extract the entire release ZIP into a writable folder, such as Downloads. Keep the `Runtime` folder next to **Open Aegis.command**.
+2. **Start it from Terminal the first time.** macOS blocks double-clicking downloads that aren't notarized ("Apple could not verify…"). Open Terminal, type `zsh ` with a trailing space, drag **Open Aegis.command** into the window and press Return.
+3. The launcher removes the macOS download mark from the Aegis folder only, then starts the browser. **The first launch can take up to 5 minutes** while macOS checks the app's libraries; Terminal shows a timer. Later launches take seconds, and double-clicking the launcher works from then on. Leave Terminal open while Aegis runs.
+4. In **Settings → Shields → Site Rules**, paste `https://tracker.example.test/` and select **Check locally**. Expect review rule **R1**. Try `https://docs.tracker.example.test/` for exception **E1**.
+5. Quit with **Command-Q**. Each launch starts a new temporary profile. Bookmarks and settings do not carry over.
+
+If Aegis exits with code 137, macOS stopped it because the download mark is still present: start the launcher from Terminal as in step 2. The ZIP's `Read Me.txt` lists other messages and what they mean.
 
 Site Rules checks the hostname against two local demo rules without visiting the URL. It does not block pages or decide whether a site is safe. Other browser features can make ordinary background network requests.
 

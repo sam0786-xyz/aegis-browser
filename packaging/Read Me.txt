@@ -1,14 +1,32 @@
-AEGIS BROWSER    •    Apple Silicon test preview    •    v0.1.0-alpha.1
+AEGIS BROWSER    •    Apple Silicon test preview    •    v@VERSION@
 
-Use test data only. This build is unsigned by a Developer ID, has no
-notarization and cannot update itself. Avoid personal logins and sensitive
-browsing. No support for Intel Macs, Windows, Linux or mobile devices.
-The bundle declares macOS 13 or later. Tested on an M4 running macOS 27.4.
+Use test data only. This build has no Developer ID signature or notarization
+and cannot update itself. Avoid personal logins and sensitive browsing.
+Needs an Apple Silicon Mac (M1 or later). Intel Macs, Windows, Linux and mobile
+devices are not supported. The app declares macOS 13 or later. Tested on an M4
+running macOS 27.4.
 
-1. Extract the entire ZIP to a writable folder. Keep Runtime in place.
-2. Double-click Open Aegis.command. Keep the Terminal window open.
-3. Look for Site Rules in Settings > Shields. Paste one of the examples
-   into the Site Rules field and select Check locally.
+FIRST LAUNCH
+
+macOS blocks downloaded apps that are not notarized. If you double-click
+Open Aegis.command now, you will see "Apple could not verify..." or
+"cannot be opened". Start it from Terminal the first time instead:
+
+1. Extract the entire ZIP into a writable folder, such as Downloads.
+   Keep the Runtime folder next to Open Aegis.command.
+2. Open Terminal (Applications > Utilities > Terminal).
+3. Type  zsh  followed by a space. Drag Open Aegis.command from Finder into
+   the Terminal window, then press Return.
+4. The launcher clears the macOS download mark from this Aegis folder only,
+   then starts Aegis. The FIRST launch can take up to 5 minutes while macOS
+   checks the app's libraries. Terminal shows a running timer. Later launches
+   start in seconds, and double-clicking Open Aegis.command works from then on.
+5. Keep the Terminal window open while Aegis runs.
+
+TRY SITE RULES
+
+Aegis opens at Settings > Shields. Paste one of these into the Site Rules
+field and select Check locally.
 
    https://tracker.example.test/         Matched local review rule R1
    https://docs.tracker.example.test/    Matched local exception E1
@@ -16,19 +34,26 @@ The bundle declares macOS 13 or later. Tested on an M4 running macOS 27.4.
 These two demo rules neither block pages nor determine whether a site is safe.
 Other browser features may make ordinary background network connections.
 
-Quit with Command-Q. The launcher starts with a fresh temporary profile
-and a mock keychain each time. Bookmarks and settings do not carry over
-between launches. Temporary files may remain until macOS cleans them up.
+Quit with Command-Q. Each launch starts with a fresh temporary profile and a
+mock keychain. Bookmarks and settings do not carry over between launches.
+Temporary files may remain until macOS cleans them up.
 
-macOS may block software that has not been signed and notarized. If it does,
-leave the protections in place. Build from the published source instead,
-or wait for a signed release. Do not move the app out of Runtime.
+IF IT DOES NOT START
+
+- "needs an Apple Silicon Mac": this Mac has an Intel processor.
+- "Extract the entire Aegis ZIP": the Runtime folder is missing or was moved.
+- "Aegis exited with code 137": macOS stopped it. Start it from Terminal as in
+  step 3 so the launcher can clear the download mark.
+- Nothing appears for a few minutes on first launch: this is normal. Wait for
+  the timer to finish.
+When reporting a problem, include your Mac model, macOS version and the text
+shown in Terminal. Remove personal data first.
 
 Source, patches and instructions
-https://github.com/sam0786-xyz/aegis-browser/tree/v0.1.0-alpha.1
+https://github.com/sam0786-xyz/aegis-browser/tree/v@VERSION@
 Updates and checksums
 https://github.com/sam0786-xyz/aegis-browser/releases
-Report problems with steps and version details. Remove personal data first.
+Report problems
 https://github.com/sam0786-xyz/aegis-browser/issues
 
 This independent project uses Brave Core v1.101.66 and Chromium 159.0.8154.107.

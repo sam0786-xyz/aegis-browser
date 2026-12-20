@@ -1,8 +1,10 @@
-# Aegis Browser · 18 December 2026
+# Aegis Browser · 20 December 2026
 
-**[Public Apple Silicon test preview 0.1.0-alpha.1](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.1)** · [Download and run instructions](../README.md#download-the-apple-silicon-preview)
+**[Public Apple Silicon test preview 0.1.0-alpha.2](https://github.com/sam0786-xyz/aegis-browser/releases/tag/v0.1.0-alpha.2)** · [Download and run instructions](../README.md#download-the-apple-silicon-preview)
 
-The public ZIP includes the component libraries, launcher, license notices and exact patch series. It has no Developer ID signature, notarization or automatic browser updates. The archive checksum, bundled patch checksums, symlinks, executable permissions and bundle ID passed verification after extraction. The extracted browser passed the smoke and Site Rules tests on the build Mac. First launch took about 160 seconds. The smoke test verified JavaScript, HTTPS, tabs, history, downloads, settings, extensions, a bookmark after restart with the same test profile, and clean shutdown. Both feature states passed. The test found no synthetic host in 1,870 browser NetLog events. Testing on a second Mac and opening a browser-downloaded copy with Gatekeeper remain open.
+**Fixed: downloaded alpha.1 could not run.** A tester could not start alpha.1 from GitHub. Reproduced with the published ZIP and a Safari-style quarantine mark on every file. Gatekeeper rejected double-clicking `Open Aegis.command`, and the quarantined browser was stopped by macOS with exit 137. The bundled instructions told testers to stop there. The app bundle also had only linker signatures, so `codesign` reported a missing resource seal. With the mark removed, the first launch took about 175 seconds with no output before the window appeared, and later launches took 2 seconds.
+
+alpha.2 seals the bundle and libraries with a verified ad hoc signature. The launcher clears the download mark from its own folder, shows a timer during the first launch and explains exit 137. The Read Me and README say to start it once with `zsh` from Terminal. Verified on the build Mac with the alpha.2 ZIP extracted and quarantined like a Safari download. Started from Terminal, it opened after 174 seconds and exited 0 on quit. A later launch through Finder's open path took 6 seconds. The panel and smoke tests passed against that copy, with no synthetic host in 2,375 NetLog events. Double-clicking before the first Terminal run is still blocked, and that needs a Developer ID signature and notarization. Testing on a second Mac remains open.
 
 ## Local build
 

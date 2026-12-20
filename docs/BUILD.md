@@ -173,13 +173,15 @@ Only the automated test harness removes profiles after a successful exit. It che
 
 ## Apple Silicon test archive
 
-After a successful patched build, run `python3 -B scripts/package-preview.py` with Python 3.11 or newer. This stages the app, adjacent libraries, launcher and notices, checks for broken links and local paths, then creates the ZIP and SHA-256 file in `dist`. It refuses to overwrite an existing archive. Packaging does not sign, notarize or upload the app.
+After a successful patched build, run `python3 -B scripts/package-preview.py` with Python 3.11 or newer. This stages the app, adjacent libraries, launcher and notices, checks for broken links and local paths, then creates the ZIP and SHA-256 file in `dist`. It refuses to overwrite an existing archive, so bump `version` in the script for each new package. Packaging seals the app bundle and libraries with an ad hoc signature and verifies it with `codesign --verify --deep --strict`. It does not apply a Developer ID signature, notarize or upload the app.
+
+To reproduce a browser download, add a quarantine mark to every extracted file before testing, for example `find "$AEGIS_PREVIEW_DIR" -exec xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;$(uuidgen)" {} +`. Then run `zsh "$AEGIS_PREVIEW_DIR/Open Aegis.command"`. Quarantined copies started any other way are stopped by macOS with exit 137.
 
 To verify the archive, extract to a fresh directory and run the browser checks against that copy. The smoke test connects to example.com. Quit the test browser before removing the temporary extraction.
 
 ```sh
 set -e
-name=Aegis-Browser-0.1.0-alpha.1-macOS-arm64
+name=Aegis-Browser-0.1.0-alpha.2-macOS-arm64
 (cd dist && shasum -a 256 -c "$name.zip.sha256")
 work="$(mktemp -d)"
 ditto -x -k "dist/$name.zip" "$work/"
